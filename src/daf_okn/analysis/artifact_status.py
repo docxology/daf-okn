@@ -10,6 +10,7 @@ from typing import Literal, TypedDict
 
 from ..core.graph import GraphDocument
 from ..core.invariants import graph_stats, validate_graph
+from ..core.rdf_submission import json_object
 from .graph_metrics import compute_metrics
 
 __all__ = ["ArtifactObservation", "ArtifactStatus", "inspect_artifacts"]
@@ -77,11 +78,7 @@ def inspect_artifacts(graph_path: Path, report_path: Path | None = None) -> Arti
     try:
         raw = graph_path.read_bytes()
         graph_observation["sha256"] = hashlib.sha256(raw).hexdigest()
-        payload = json.loads(raw)
-        if not isinstance(payload, dict):
-            raise TypeError(
-                f"graph {graph_path} must contain an object, got {type(payload).__name__}"
-            )
+        payload = json_object(raw)
         for field in ("name", "nodes", "edges"):
             if field not in payload:
                 raise ValueError(f"graph {graph_path} missing required field {field!r}")
@@ -113,17 +110,13 @@ def inspect_artifacts(graph_path: Path, report_path: Path | None = None) -> Arti
         try:
             raw = report_path.read_bytes()
             report_observation["sha256"] = hashlib.sha256(raw).hexdigest()
-            payload = json.loads(raw)
+            payload = json_object(raw)
             expected = {
                 "graph_name": graph.name,
                 "stats": graph_stats(graph),
                 "problems": [],
                 "metrics": compute_metrics(graph),
             }
-            if not isinstance(payload, dict):
-                raise TypeError(
-                    f"report {report_path} must contain an object, got {type(payload).__name__}"
-                )
             # WHY: JSON normalization preserves tuple/list equivalence while
             # distinguishing forged booleans from numeric measurements.
             for field, value in expected.items():

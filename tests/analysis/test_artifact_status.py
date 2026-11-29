@@ -177,6 +177,37 @@ def test_malformed_inputs_fail_with_json_diagnostics(artifacts, target, raw, cap
     assert observation[target]["problems"]
 
 
+@pytest.mark.parametrize(
+    ("target", "original", "duplicate"),
+    [
+        ("graph", b'"id": "a"', b'"id": "other", "id": "a"'),
+        (
+            "report",
+            b'"graph_name": "status-probe"',
+            b'"graph_name": "other", "graph_name": "status-probe"',
+        ),
+    ],
+)
+def test_duplicate_object_keys_fail_with_the_observed_digest(
+    artifacts, target, original, duplicate, capsys
+):
+    """A last matching value does not qualify an ambiguous graph or report."""
+    graph, report = artifacts
+    path = graph if target == "graph" else report
+    valid = path.read_bytes()
+    ambiguous = valid.replace(original, duplicate, 1)
+    assert ambiguous != valid
+    path.write_bytes(ambiguous)
+
+    code = main(["status", "--graph", str(graph), "--report", str(report)])
+
+    observation = json.loads(capsys.readouterr().out)
+    assert code == 1 and observation["status"] == "fail"
+    assert observation[target]["sha256"] == hashlib.sha256(ambiguous).hexdigest()
+    assert any("duplicate JSON key" in problem for problem in observation[target]["problems"])
+    assert path.read_bytes() == ambiguous
+
+
 @pytest.mark.parametrize("target", ["graph", "report"])
 def test_missing_input_is_unavailable_and_cannot_pass(artifacts, target):
     """A missing requested input retains a null digest and a failing verdict."""
