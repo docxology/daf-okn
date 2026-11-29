@@ -20,6 +20,9 @@ and `compute_metrics`; it does not regenerate the report. The console entrypoint
 Missing arguments exit 2 through the existing parser. Requested evidence that
 cannot pass inspection exits 1; successful inspection exits 0.
 
+Graph and report JSON require unique keys within every object. Ambiguous
+objects fail inspection and retain the offending artifact's exact-byte digest.
+
 Graph inspection checks serialized records before `GraphDocument.from_dict`
 can coerce their values. Every node and edge must be an object; node `id` and
 edge `source`/`target` must be present strings. Null, boolean, numeric, list and
