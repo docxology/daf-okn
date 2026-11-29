@@ -16,10 +16,10 @@ tasks:
   - id: daf-okn-stack-status-consumer
     agentPrompt: "Native metadata handoff: Read docxology/daf-okn AGENTS.md and the owning board docxology/daf-okn/tasks.yaml task daf-okn-stack-status-consumer (Admit artifact status into stack and operator evidence views); reread this board for current status, dependencies and owner holds. Acceptance: Coordinate with the Stack/Operator owners using docs/stack-integration.md. Bind native status to current source, board and report inputs, preserve unassessed fields, and prove missing or changed reports cannot retain a passing observation. Sidecar coverage and scientific/registry acceptance remain separate. Native gate in the target checkout: bash scripts/gate.sh. Retain command, exit and source-bound evidence plus a meaningful failing control. A metadata/Sidecar pass is not native execution or acceptance; credentials, spending, dispatch, publication and retained-owner operations need their existing separate authorization."
     title: Admit artifact status into stack and operator evidence views
-    status: todo
+    status: done
     priority: medium
     deps: [daf-okn-artifact-status]
-    notes: "Coordinate with daf-stack and daf-operator owners. Consume daf_okn.cli:main status JSON via the existing admitted console bridge; install runtime before calls, preserve unassessed fields, independently bind source/board/gate evidence. Negative control: missing report or changed input must not retain a passing artifact observation. Sidecar coverage is separate. See docs/stack-integration.md."
+    notes: "Read-only consumer fixtures verified selected source, board and artifact bindings, checked the graph digest and preserved the unassessed report state. A malformed graph, missing requested report or wrong source invalidated earlier passing evidence. Live host readiness, Sidecar coverage, scientific review and registry acceptance require separate evidence."
   - id: daf-okn-stack-roster-consumer
     title: Consume the stack roster offline to prove external dual-use membership
     status: done
