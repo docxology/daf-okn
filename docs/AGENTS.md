@@ -13,6 +13,7 @@ Technical guide for `docs/` — the operational rulebook for AI agents and devel
 | `agent_instructions.md` | Behavioral constraints for AI agents (read-first priority) | ~160 | Comprehensive |
 | `architecture.md` | Thin orchestrator flow: layers, dependencies, forbidden patterns, how-to-add-a-capability | ~100 | Comprehensive |
 | `stack-integration.md` | Local artifact status, stack roster membership, Sidecar foothold and separate native acceptance evidence | ~150 | Current |
+| [`okn/AGENTS.md`](okn/AGENTS.md) | OKN workflow documentation and dated registry references | — | Current |
 | `testing_philosophy.md` | Zero-mock policy; coverage mechanics; test-file inventory (live counts via `--collect-only`) | ~110 | Comprehensive |
 | `faq.md` | Frequently asked questions about architecture, testing, manuscripts | ~130 | Comprehensive |
 | `troubleshooting.md` | Symptom-driven recipes for common failures | ~253 | Comprehensive |
@@ -41,7 +42,7 @@ This sequence is intentional. Each document provides context that the next docum
 1. **`agent_instructions.md`** — Start here. 7 hard rules; consequence of violating each; verification checklist you run before submitting.
 2. **`architecture.md`** — Understand layer boundaries before touching any file. Contains the forbidden-patterns table and the 5-step capability-addition protocol.
 3. **`testing_philosophy.md`** — Understand the zero-mock constraint and test inventory before writing or modifying any test. Contains the coverage run command.
-4. **`rendering_pipeline.md`** — Understand how manuscript variables are produced (and that rendering is left to your own toolchain) before editing manuscript or output paths. Contains the config.yaml controls and troubleshooting steps.
+4. **`rendering_pipeline.md`** — Follow the manuscript hydration and pinned Template render instructions before editing manuscript or output paths.
 5. **`style_guide.md`** — Understand the 7 style rules before writing any source code. Rules 1–3 govern code; Rules 4–5 govern documentation; Rules 6–7 govern type hints and error messages.
 6. **`syntax_guide.md`** — Understand the complete `{{VARIABLE}}` token list and figure label registry before editing any manuscript `.md` file.
 

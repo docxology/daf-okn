@@ -8,10 +8,10 @@ Scripts **coordinate** — they never **compute**:
 
 ```python
 # Correct: Script imports and orchestrates
-from daf_okn.core.graph import load_json
+from daf_okn.core.graph import GraphDocument
 from daf_okn.analysis.pipeline import run_analysis
 
-report = run_analysis(load_json(args.graph), out_dir=args.out_dir)
+report = run_analysis(GraphDocument.load_json(args.graph), out_dir=args.out_dir)
 print(report["report_path"])
 ```
 
@@ -39,7 +39,7 @@ import networkx as nx
 import yaml
 
 # 3. Project source imports (scripts may add src/ to sys.path)
-from daf_okn.core.graph import load_json
+from daf_okn.core.graph import GraphDocument
 from daf_okn.analysis.pipeline import run_analysis
 ```
 

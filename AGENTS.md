@@ -42,7 +42,7 @@ controls for verifier-like gates.
 | `analysis/artifact_status.py` | Read-only observations of graph validity and analysis report consistency | `daf-okn status` |
 | `analysis/pipeline.py` | `run_analysis(graph, out_dir)` → `graph_report.json` (`REPORT_FILENAME`); `FileNotFoundError` in pipeline mode when the report is missing | `scripts/analyze_graph.py` |
 | `figures/network_figure.py` | `plot_network` (spring/circular/kamada_kawai/random), `network_figure_bytes`, `plot_graph_catalog` | used by `scripts/10_research_workflow.py` |
-| `dashboard/` | `build_dashboard_html` (static HTML from graph + metrics payload), `cli_main` | `scripts/build_dashboard.py` |
+| [`dashboard/`](src/daf_okn/dashboard/README.md) | `build_dashboard` (static HTML from graph + metrics payload), `cli_main` | `scripts/build_dashboard.py` |
 
 ## Command line
 
@@ -64,9 +64,10 @@ subcommands: `pull` (`list`, `snapshot` (also accepted as `save-snapshot`), `que
 
 ## Installation/Setup
 
-Install dependencies from this directory with `uv sync --locked` (or
-`pip install -e '.[dev]'`). [`pyproject.toml`](pyproject.toml) declares the
-dependencies and the pytest/coverage settings.
+Install the locked dependencies with `uv sync --locked --extra dev` from this
+directory. [`pyproject.toml`](pyproject.toml) declares the dependencies and the
+pytest and coverage settings. Follow the [setup guide](docs/quickstart.md) to
+select a supported Python version.
 
 ## Protocol for AI Agents
 
@@ -227,16 +228,16 @@ registry = OKNRegistry()          # reads kgs.yaml; inject requests.Session in t
 for entry in registry.list_graphs():
     print(entry["shortname"], entry.get("title"))
 
-rows = registry.sparql_rows("cognitive", "SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10")
+rows = registry.sparql_rows("SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10", shortname="cognitive-kb")
 ```
 
 ### Analyze a graph
 
 ```python
-from daf_okn.core.graph import load_json
+from daf_okn.core.graph import GraphDocument
 from daf_okn.analysis.pipeline import run_analysis
 
-graph = load_json("output/data/cognitive_kg.json")
+graph = GraphDocument.load_json("output/data/cognitive_kg.json")
 report = run_analysis(graph, out_dir="output/analysis")   # writes graph_report.json
 print(report["metrics"]["node_count"], report["metrics"]["density"])
 ```

@@ -85,14 +85,17 @@ Hydration writes the generated sections to `output/manuscript/` and reports
 any unresolved variables. Use strict hydration for a render intended to report
 results. Use `--allow-draft` for development when analysis data are unavailable.
 
-Install Python 3.14+ for template, Pandoc, XeLaTeX with the supporting TeX
-packages, and a `pandoc-crossref` build compatible with your Pandoc version.
-Then register the checkout as a project leaf from the template checkout.
+Use CPython 3.14.10 for the pinned Template environment. Install Pandoc 3.14,
+`pandoc-crossref` 0.3.26 built for Pandoc 3.14, XeLaTeX, BibTeX, and Poppler.
+The PDF uses Linux Libertine and Linux Biolinum. Install the TeX packages in
+the [preamble](manuscript/preamble.md) and `soul` for the shared renderer.
+Register the checkout as a project leaf from the Template checkout.
 
 ```bash
 git clone https://github.com/docxology/template.git
 cd template
 git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
+export UV_PYTHON=3.14.10
 uv sync --locked --no-dev
 mkdir -p projects/working
 ln -s "$daf_okn_root" projects/working/daf-okn
@@ -107,10 +110,12 @@ generated chapters in `output/manuscript/`. Stage 04 uses the project and its
 tracked source to validate the render and write provenance. The figure registry
 links the two manuscript labels to the generated PNGs checked in Stage 04.
 
-Check `output/pdf/daf-okn_combined.pdf`, `output/web/index.html`, and
-`output/reports/` inside the DAF-OKN checkout. Open the combined PDF and HTML
-and confirm that the ordered sections, bibliography, registry catalog figure,
-and cognitive network figure appear and that no results placeholders remain.
+Open `output/pdf/daf-okn_combined.pdf` and `output/web/index.html` inside the
+DAF-OKN checkout. Verify the ordered sections, bibliography, both figures,
+and links to the graph metrics table. Check for unresolved result tokens.
+Keep `output/reports/manuscript_composition.json`, `validation_report.json`,
+and `rendered_provenance.json` with the readers so the input order, checks,
+and render fingerprints are available for review.
 
 ## config.yaml Controls
 

@@ -25,16 +25,16 @@ sessions. `package` writes files and the contribution checklist. The separate
 
 ## Install
 
-Python 3.14 or newer is required. The CI workflow runs the package gate on
-Python 3.14 and 3.15. Use the [locked setup guide](docs/quickstart.md) to reproduce
-the local examples.
+Python 3.14 or newer and [uv](https://docs.astral.sh/uv/) are required. CI runs
+the package gate on Python 3.14 and 3.15. The commands below use the locked
+dependencies with Python 3.14. [Setup guide](docs/quickstart.md)
 
 ```bash
 git clone https://github.com/docxology/daf-okn
 cd daf-okn
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"      # drop [dev] if you do not need the test tools
-daf-okn --version
+export UV_PYTHON=3.14
+uv sync --locked
+uv run --locked daf-okn --version
 ```
 
 ## Quickstart
@@ -42,23 +42,28 @@ daf-okn --version
 Use the checked-in sample vault to export a graph, measure it, draw it, and create a local contribution bundle. This example writes files locally. The registry submission process is discussed separately.
 
 ```bash
-daf-okn export --repo tests/fixtures/cognitive --out graph.json
-daf-okn analyze --graph graph.json --out-dir report
-daf-okn visualize --graph graph.json --figure network.png --dashboard dashboard.html
-daf-okn package --graph graph.json --out-dir package \
+demo=output/quickstart
+uv run --locked daf-okn export --repo tests/fixtures/cognitive --out "$demo/graph.json"
+uv run --locked daf-okn analyze --graph "$demo/graph.json" --out-dir "$demo/report"
+uv run --locked daf-okn status --graph "$demo/graph.json" --report "$demo/report/graph_report.json"
+uv run --locked daf-okn visualize --graph "$demo/graph.json" \
+    --figure "$demo/network.png" --dashboard "$demo/dashboard.html"
+uv run --locked daf-okn package --graph "$demo/graph.json" --out-dir "$demo/package" \
     --entry-shortname my-kb --entry-title "My KB" --entry-description "What it holds." \
     --entry-homepage https://example.org/my-kb \
     --contact "email=you@example.org;github=you;label=You"
 ```
 
-`tests/fixtures/cognitive` is a tiny vault shipped with the repository; point `--repo` at your
-own vault instead. `python -m daf_okn ...` works the same as `daf-okn ...`.
+Open `output/quickstart/dashboard.html` to inspect the fixture graph. To try your
+own vault, set `--repo` to its directory. `uv run --locked python -m daf_okn ...`
+uses the same entry point.
 
 ## Command line
 
 The cognitive repository owns its graph, licensing, vocabulary and graph-specific
 queries. daf-okn owns capture/replay, registry packaging and upload methods.
-See [canonical RDF and cross-graph workflows](docs/okn/cross-graph.md).
+See the [OKN workflow guides](docs/okn/README.md) and
+[canonical RDF and cross-graph workflows](docs/okn/cross-graph.md).
 
 | Command | What it does |
 | --- | --- |
@@ -214,10 +219,8 @@ shows how to generate those metrics and build the PDF and HTML with the pinned t
 ## Development
 
 ```bash
-pip install -e ".[dev]"
-pytest -q --cov=src --cov-branch --cov-fail-under=90
-ruff check .
-mypy -p daf_okn
+uv sync --locked --extra dev
+bash scripts/gate.sh
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Tests use real data and no live network requests.

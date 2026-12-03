@@ -10,7 +10,7 @@ from daf_okn.core.graph import bindings_to_graph
 from daf_okn.analysis.pipeline import run_analysis
 
 registry = OKNRegistry()  # reads kgs.yaml; inject requests.Session in tests
-sparql_json = registry.sparql("cognitive", "SELECT ?s ?p ?o WHERE { ?s ?p ?o }")
+sparql_json = registry.sparql("SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10", shortname="cognitive-kb")
 
 doc = bindings_to_graph(sparql_json, graph_name="cognitive")
 report = run_analysis(doc, out_dir="output/analysis")
@@ -72,4 +72,4 @@ graph TD
 
 ## More Information
 
-See [AGENTS.md](daf_okn/AGENTS.md) for technical documentation.
+Start with the [package map](daf_okn/README.md) and its [agent guide](daf_okn/AGENTS.md).
