@@ -35,6 +35,12 @@ bash scripts/gate.sh
 Expected: passing tests and coverage above the 90% gate. Report live counts with
 `uv run pytest tests/ --collect-only -q` — never hardcode totals in docs.
 
+## Try the offline example
+
+The [fixture walkthrough](../README.md#quickstart) runs export, analysis,
+status, visualization, and local packaging on the checked-in sample vault.
+Open `output/quickstart/dashboard.html` after the visualization step.
+
 ## Run the Research Workflow
 
 Pull the OKN registry catalog, export the cognitive knowledge base, analyze the graph, and produce figures. Set `cognitive_vault` to the path of a checkout of [ActiveInferenceInstitute/cognitive](https://github.com/ActiveInferenceInstitute/cognitive). The command supplies the SciPy dependency used by NetworkX for large network layouts.

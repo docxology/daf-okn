@@ -88,7 +88,7 @@ from daf_okn.core.registry import OKNRegistry
 
 registry = OKNRegistry()                # reads kgs.yaml; inject requests.Session in tests
 graphs = registry.list_graphs()
-rows = registry.sparql_rows("cognitive", "SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10")
+rows = registry.sparql_rows("SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10", shortname="cognitive-kb")
 ```
 
 ### Export and contribute

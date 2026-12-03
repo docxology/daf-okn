@@ -4,7 +4,7 @@ Use the [quickstart](quickstart.md) to install daf-okn, verify the checkout, and
 run the research workflow. The [artifact inventory](output_inventory.md) maps
 generated files to their producers.
 
-- [OKN registry guides](okn/INDEX.md) cover the registry APIs, graph methods, and contribution.
+- [OKN workflow guides](okn/README.md) cover catalog access, graph methods, and contribution. The [registry capture index](okn/INDEX.md) records the upstream references.
 - [Manuscript source](manuscript/README.md) lists the ordered sections, configuration, and bibliography.
 - [Rendering guide](rendering_pipeline.md) covers evidence generation, hydration, and PDF/HTML validation.
 - [Standalone guide](standalone.md) records publication metadata and post-fork changes.

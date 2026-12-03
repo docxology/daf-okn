@@ -70,6 +70,10 @@ This module uses standard scientific Python libraries (pinned in [`pyproject.tom
 
 The graph core is network-free at import and has no dependency on the scripts or the manuscript: `core/graph.py` and `core/invariants.py` are pure functions over `GraphDocument`. `analysis/`, `figures/`, and `dashboard/` build on `core/` and may write files when asked; `scripts/` only wraps them. Logging uses the standard library (`core/_runtime.py::get_logger`).
 
+Read the [core guide](core/AGENTS.md), [analysis guide](analysis/AGENTS.md),
+[figure guide](figures/AGENTS.md), or [dashboard guide](dashboard/AGENTS.md)
+when editing that module.
+
 ## Usage Examples
 
 ### Build and analyze a graph
@@ -92,7 +96,7 @@ from daf_okn.core.registry import OKNRegistry
 
 registry = OKNRegistry()                # reads kgs.yaml; inject requests.Session in tests
 graphs = registry.list_graphs()
-rows = registry.sparql_rows("cognitive", "SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10")
+rows = registry.sparql_rows("SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10", shortname="cognitive-kb")
 ```
 
 ### Export and contribute
