@@ -79,10 +79,10 @@ def parse_sparql_json(payload):
 ```python
 # GOOD — import and call the tested function
 # (matches real usage: scripts/pull_registry.py delegates to daf_okn.core.registry)
-from daf_okn.core.registry import OKNRegistry, parse_sparql_json
+from daf_okn.core.registry import OKNRegistry
 
 registry = OKNRegistry()
-rows = registry.sparql_rows("cognitive", query)
+rows = registry.sparql_rows(query, shortname="cognitive-kb")
 ```
 
 **Decision rule**: If a line of code in `scripts/` contains parsing, metric, or packaging logic that determines the artifact's content (not just its location), move that line to `src/` and write a test for it.

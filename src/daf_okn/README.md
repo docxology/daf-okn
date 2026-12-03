@@ -10,7 +10,7 @@ from daf_okn.core.graph import bindings_to_graph
 from daf_okn.analysis.pipeline import run_analysis
 
 registry = OKNRegistry()  # reads kgs.yaml; inject requests.Session in tests
-sparql_json = registry.sparql("cognitive", "SELECT ?s ?p ?o WHERE { ?s ?p ?o }")
+sparql_json = registry.sparql("SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10", shortname="cognitive-kb")
 
 doc = bindings_to_graph(sparql_json, graph_name="cognitive")
 report = run_analysis(doc, out_dir="output/analysis")
@@ -24,11 +24,12 @@ print(report["metrics"]["node_count"], report["metrics"]["density"])
 - **Invariants** `core/invariants.py`: `validate_graph` and `graph_stats`
 - **Cognitive adapter** `core/cognitive_adapter.py`: Obsidian-vault parser → cognitive graph
 - **Contribution packaging** `core/contribute.py`: `graph_to_rdf` (SKOS/DCTERMS/schema.org RDF, see `core/rdf.py`), registry entry, checklist, `validate_package`
-- **Importable analysis pipeline** in `analysis/` (`graph_metrics.py`, `pipeline.py`)
-- **Matplotlib figures** in `figures/network_figure.py`
-- **Static HTML dashboard** in `dashboard/` (no JavaScript dependencies)
-- **Manuscript `{{TOKEN}}` map** in `manuscript_variables.py`
-- **API reference builder** in `documentation.py` (invoked by `scripts/generate_api_docs.py`)
+- [Graph core and registry interfaces](core/README.md) contain the interchange model, packaging, and manuscript helpers.
+- The [analysis pipeline](analysis/README.md) computes and writes graph metrics.
+- The [figure builder](figures/README.md) renders the graph and catalog PNGs.
+- The [static dashboard](dashboard/README.md) assembles a self-contained HTML reader.
+- The [manuscript variable map](core/manuscript_variables.py) supplies `{{TOKEN}}` values.
+- The [API reference builder](core/documentation.py) is invoked by `scripts/generate_api_docs.py`.
 - **Reproducible results** with deterministic behavior
 - **Type-safe** with type hints
 
