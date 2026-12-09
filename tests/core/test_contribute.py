@@ -19,7 +19,7 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from daf_okn.core.cognitive_adapter import separate_document_topics  # noqa: E402
+from daf_okn.core.cognitive_adapter import ENTITY_MODEL, separate_document_topics  # noqa: E402
 from daf_okn.core.contribute import (  # noqa: E402
     PRESET_ENTRIES,
     _entry_from_metadata,
@@ -339,6 +339,75 @@ def test_registry_entry_is_deterministic() -> None:
 
 def test_registry_entry_path_matches_registry_layout() -> None:
     assert registry_entry_path("demo-graph") == Path("docs/registry/kgs/demo-graph.md")
+
+
+def test_relation_scoping_documentation_matches_builder(tmp_path: Path) -> None:
+    """Entry prose and AGENTS.md state the conceptual/document split the builder emits."""
+    base = "https://purl.org/okn/frink/kg/scope/"
+    doc = GraphDocument(
+        name="scope",
+        nodes=[
+            NodeRecord(
+                id="concept:a",
+                title="A",
+                node_type="topic_concept",
+                attributes={"entity_role": "concept"},
+            ),
+            NodeRecord(
+                id="concept:b",
+                title="B",
+                node_type="topic_concept",
+                attributes={"entity_role": "concept"},
+            ),
+            NodeRecord(id="a", title="Page A"),
+            NodeRecord(id="b", title="Page B"),
+        ],
+        edges=[
+            EdgeRecord(source="a", target="concept:a", relation="schema:about"),
+            EdgeRecord(source="a", target="concept:a", relation="dcterms:subject"),
+            EdgeRecord(source="b", target="concept:b", relation="schema:about"),
+            EdgeRecord(source="b", target="concept:b", relation="dcterms:subject"),
+            EdgeRecord(source="concept:a", target="concept:b", relation="implements"),
+            EdgeRecord(source="a", target="b", relation="document/connects_to"),
+        ],
+        metadata={
+            "entity_model": ENTITY_MODEL,
+            "entry": {
+                "shortname": "scope",
+                "title": "Scope",
+                "description": "Relation scope example.",
+                "homepage": "https://example.org/scope",
+                "contacts": [CONTACT],
+            },
+        },
+    )
+    graph = build_rdf_graph(doc, namespace_base=base)
+    conceptual = rdflib.URIRef(base + "relation/implements")
+    document = rdflib.URIRef(base + "relation/document/connects_to")
+    assert (conceptual, rdflib.RDFS.subPropertyOf, rdflib.SKOS.semanticRelation) in graph
+    assert (conceptual, rdflib.RDFS.domain, rdflib.SKOS.Concept) in graph
+    assert (conceptual, rdflib.RDFS.range, rdflib.SKOS.Concept) in graph
+    assert (document, rdflib.RDFS.subPropertyOf, rdflib.SKOS.semanticRelation) not in graph
+    assert (document, rdflib.RDFS.domain, rdflib.SDO.CreativeWork) in graph
+    assert (document, rdflib.RDFS.range, rdflib.SDO.CreativeWork) in graph
+
+    assert validate_package(doc, tmp_path) == []
+    entry_file = tmp_path / "registry" / registry_entry_path("scope")
+    body = entry_file.read_text(encoding="utf-8")
+    assert "Reviewed conceptual relations" in body
+    assert "sub-properties of `skos:semanticRelation`" in body
+    assert f"`{base}relation/document/`" in body
+    assert "`schema:CreativeWork`" in body
+
+    for relative in ("AGENTS.md", "src/AGENTS.md", "src/daf_okn/AGENTS.md"):
+        text = (REPO_ROOT / relative).read_text(encoding="utf-8")
+        line = next(
+            line
+            for line in text.splitlines()
+            if "graph_to_rdf" in line and "relation/" in line
+        )
+        assert "relation/document/" in line, relative
+        assert "schema:CreativeWork" in line, relative
 
 
 # --------------------------------------------------------------------------- misc helpers

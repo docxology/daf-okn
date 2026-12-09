@@ -31,10 +31,11 @@ carry no meaning.
 - `daf_okn.core.rdf`: RDF serialization using SKOS, Dublin Core Terms and schema.org, aligned
   with the `cognitive` repository's reference exporter. Entity IRIs sit under
   `https://purl.org/okn/frink/kg/<shortname>/` and the named graph is
-  `https://purl.org/okn/frink/kg/<shortname>`; relations no standard term covers become terms
-  under `<base>relation/` declared `rdfs:subPropertyOf skos:semanticRelation`; other node
-  attributes stay available under `<base>vocab/`. N-Triples and N-Quads output is sorted and
-  byte-stable.
+  `https://purl.org/okn/frink/kg/<shortname>`; conceptual relations no standard term covers
+  become terms under `<base>relation/` declared `rdfs:subPropertyOf skos:semanticRelation`,
+  while document-scoped assertions use `<base>relation/document/<name>` with
+  `schema:CreativeWork` domain and range and no SKOS super-property; other node attributes
+  stay available under `<base>vocab/`. N-Triples and N-Quads output is sorted and byte-stable.
 - Registry entries are written to `registry/docs/registry/kgs/<shortname>.md` with exactly the fields
   the registry documents (`template`, `shortname`, `title`, `description`, `stats`, `homepage`,
   `funding` when supplied, `frink-options`, `contacts`).
