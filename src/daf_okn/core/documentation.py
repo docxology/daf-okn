@@ -21,6 +21,7 @@ _DOCUMENTED_MODULES: tuple[str, ...] = (
     "daf_okn.core.registry",
     "daf_okn.core.invariants",
     "daf_okn.core.cognitive_adapter",
+    "daf_okn.core.alignment",
     "daf_okn.core.keyword_terms",
     "daf_okn.core.rdf",
     "daf_okn.core.rdf_submission",
@@ -30,10 +31,16 @@ _DOCUMENTED_MODULES: tuple[str, ...] = (
     "daf_okn.analysis.join_explanation",
     "daf_okn.core.contribute",
     "daf_okn.analysis.graph_metrics",
+    "daf_okn.analysis.artifact_status",
     "daf_okn.analysis.pipeline",
+    "daf_okn.core.lakefs_cognitive",
+    "daf_okn.core.manuscript_variables",
+    "daf_okn.core.project_paths",
+    "daf_okn.core.stack_roster",
     "daf_okn.figures.network_figure",
     "daf_okn.dashboard.dashboard",
     "daf_okn.dashboard.dashboard_payload",
+    "daf_okn.core.documentation",
     "daf_okn.cli",
 )
 
@@ -129,9 +136,9 @@ def build_api_reference_markdown(
     """Return the introspected API reference markdown for *modules*.
 
     Args:
-        modules: Module dotted paths to document; defaults to the pinned
-            daf-okn module list (graph core, registry, invariants, cognitive
-            adapter, contribute, graph metrics, pipeline, figures, dashboard).
+        modules: Module dotted paths to document; defaults to
+            ``_DOCUMENTED_MODULES``, every non-private daf_okn module except
+            ``__main__`` and ``_runtime``.
 
     Returns:
         The complete markdown document.

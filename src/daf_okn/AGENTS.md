@@ -186,7 +186,7 @@ imported from it).
 Registry contribution packaging (workflow facts documented in `docs/okn/contribute.md`
 and `docs/okn/api-notes.md`):
 
-- `graph_to_rdf(doc, ...)` (implemented in `core/rdf.py`, re-exported) — RDF using SKOS, DCTERMS, and schema.org terms; entity IRIs live under `https://purl.org/okn/frink/kg/<shortname>/` and the named graph is `https://purl.org/okn/frink/kg/<shortname>`; relations no standard term covers become `<base>relation/<name>` sub-properties of `skos:semanticRelation`; other attributes go under `<base>vocab/`; N-Triples/N-Quads output is sorted and byte-stable
+- `graph_to_rdf(doc, ...)` (implemented in `core/rdf.py`, re-exported) — RDF using SKOS, DCTERMS, and schema.org terms; entity IRIs live under `https://purl.org/okn/frink/kg/<shortname>/` and the named graph is `https://purl.org/okn/frink/kg/<shortname>`; conceptual relations no standard term covers become `<base>relation/<name>` sub-properties of `skos:semanticRelation`, while document-scoped assertions use `<base>relation/document/<name>` with `schema:CreativeWork` domain and range and no SKOS super-property; other attributes go under `<base>vocab/`; N-Triples/N-Quads output is sorted and byte-stable
 - `registry_entry(...)` — markdown entry whose frontmatter is exactly `template`, `shortname`, `title`, `description`, `stats`, `homepage`, `funding` (only if supplied), `frink-options`, `contacts`; never `sparql`/`tpf`; written to `registry/docs/registry/kgs/<shortname>.md` inside the package
 - `contribution_checklist()` / `upload_commands(...)` — documented upload steps
 - `validate_package(doc, out_dir)` — writes `<shortname>.<fmt>`, the registry entry and `checklist.md`, and returns problems (empty graph name, bad shortname, missing contacts/homepage/description, non-IRI-safe ids)
@@ -226,7 +226,7 @@ hand-maintained template, so the reference cannot drift from the code.
 - `resolve_project_root(package_name)` — resolves the project root from the caller's
   module (falls back to the package's own root)
 - `project_root_context(project_root)` — context manager override (tests use this)
-- `project_output_dirs(project_root=None)` — standard `output/{figures,data,reports,web,docs}` map
+- `project_output_dirs(project_root=None)` — standard `output/{figures,data,reports,web}` map
 
 ### core/_runtime.py
 

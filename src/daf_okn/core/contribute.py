@@ -157,8 +157,11 @@ def _default_body(entry: dict[str, Any], namespace_base: str) -> str:
     paragraphs.append(
         f"Entity IRIs are under `{namespace_base}`; the named graph is "
         f"`{graph_iri(namespace_base)}`. Terms come from SKOS, Dublin Core Terms and "
-        f"schema.org; relation names that none of them covers are terms under "
-        f"`{namespace_base}relation/`, declared sub-properties of `skos:semanticRelation`."
+        f"schema.org. Reviewed conceptual relations that none of them covers are terms "
+        f"under `{namespace_base}relation/`, declared sub-properties of "
+        f"`skos:semanticRelation`. Document-scoped assertions use "
+        f"`{namespace_base}relation/document/` predicates with `schema:CreativeWork` "
+        f"domain and range, and are not declared SKOS semantic relations."
     )
     if entry.get("license"):
         paragraphs.append(f"Licence: {entry['license']}")

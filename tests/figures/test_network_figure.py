@@ -10,7 +10,7 @@ import pytest
 
 from daf_okn.core.graph import EdgeRecord, GraphDocument, NodeRecord
 from daf_okn.figures import network_figure_bytes, plot_graph_catalog, plot_network
-from daf_okn.figures.network_figure import _layout_positions, _short_label
+from daf_okn.figures.network_figure import _layout_positions, _node_colors, _short_label
 
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
@@ -48,6 +48,31 @@ def test_plot_network_is_deterministic(tmp_path: Path) -> None:
     plot_network(_six_node_document(), first)
     plot_network(_six_node_document(), second)
     assert first.read_bytes() == second.read_bytes()
+
+
+def test_node_colors_follow_node_type_deterministically() -> None:
+    """Same types share a color; distinct types differ, independent of node order."""
+    nodes = [
+        NodeRecord(id="doc-a", title="Doc A", node_type="document"),
+        NodeRecord(id="topic", title="Topic", node_type="topic_concept"),
+        NodeRecord(id="doc-b", title="Doc B", node_type="document"),
+        NodeRecord(id="custom", title="Custom", node_type="custom_type"),
+    ]
+    graph = GraphDocument(name="typed", nodes=nodes).to_networkx(directed=True)
+    colors = _node_colors(graph)
+    by_node = dict(zip(graph.nodes, colors, strict=True))
+    assert by_node["doc-a"] == by_node["doc-b"]
+    assert len(set(colors)) == len(set(node.node_type for node in nodes))
+    assert by_node["topic"] != by_node["doc-a"] != by_node["custom"]
+
+    reversed_graph = GraphDocument(name="typed", nodes=list(reversed(nodes))).to_networkx(
+        directed=True
+    )
+    colors = _node_colors(reversed_graph)
+    assert {
+        node: color
+        for node, color in zip(reversed_graph.nodes, colors, strict=True)
+    } == by_node
 
 
 def test_plot_network_rejects_unknown_layout(tmp_path: Path) -> None:

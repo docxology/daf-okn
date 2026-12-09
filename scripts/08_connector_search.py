@@ -32,6 +32,7 @@ import logging
 import sys
 from pathlib import Path
 
+import requests
 import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -107,7 +108,7 @@ def run_connector_search(
     for keyword in keywords:
         try:
             payload = registry.embedding_search("text", keyword, limit=limit)
-        except (RegistryError, ValueError) as exc:
+        except (RegistryError, ValueError, requests.RequestException) as exc:
             logger.warning("keyword %r failed: %s", keyword, exc)
             queries[keyword] = {"error": str(exc)}
             continue
