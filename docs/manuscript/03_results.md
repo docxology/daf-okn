@@ -35,7 +35,7 @@ Reading [@tbl:graph_metrics]: the node/edge counts bound the export's coverage o
 
 ## Contribution packaging
 
-Stage 4 packages the analyzed graph for the registry: `validate_package` writes the N-Quads serialization (`output/data/provenance/package/{name}.nq`, named graph `https://purl.org/okn/frink/kg/{name}`), the registry entry draft (`package/registry/docs/registry/kgs/{shortname}.md`, YAML frontmatter with `contacts`, `stats`, `frink-options`), and the documented contribution checklist; `scripts/09_provenance_record.py` records the receipt with per-artifact SHA-256 hashes to `output/data/provenance/provenance_record.json`. The packaging stage gates on the validator's problem list: a non-empty list (empty graph name, missing contacts, non-IRI-safe ids) fails the stage and is preserved in the receipt for audit.
+The provenance-record stage (workflow step 6) packages the analyzed graph for the registry: `validate_package` writes the N-Quads serialization (`output/data/provenance/package/{name}.nq`, named graph `https://purl.org/okn/frink/kg/{name}`), the registry entry draft (`output/data/provenance/package/registry/docs/registry/kgs/{shortname}.md`, YAML frontmatter with `contacts`, `stats`, `frink-options`), and the documented contribution checklist; `scripts/09_provenance_record.py` records the receipt with per-artifact SHA-256 hashes to `output/data/provenance/provenance_record.json`. The packaging stage gates on the validator's problem list: a non-empty list (empty graph name, missing contacts, non-IRI-safe ids) fails the stage and is preserved in the receipt for audit.
 
 ## What the chain establishes
 

@@ -69,7 +69,7 @@ flowchart LR
 # Standard output path setup
 from daf_okn.core.project_paths import resolve_project_root, project_output_dirs
 
-root = resolve_project_root()
+root = resolve_project_root("daf_okn")
 dirs = project_output_dirs(root)   # canonical output/ subdirectories
 ```
 

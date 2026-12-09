@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """API reference generation — introspect the real daf_okn modules.
 
-Builds ``output/docs/api_reference.md`` by importing each documented
-``daf_okn`` module (graph core, registry, invariants, cognitive adapter,
-contribute, graph metrics, analysis pipeline, figures, dashboard) and
+Builds ``output/docs/api_reference.md`` by importing every non-private
+``daf_okn`` module from ``daf_okn.core.documentation._DOCUMENTED_MODULES`` and
 rendering live ``inspect`` signatures. There is no static template and no
 infrastructure dependency: the script is standalone-safe.
 

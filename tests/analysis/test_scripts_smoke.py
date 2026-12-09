@@ -9,6 +9,7 @@ contribution packaging + provenance receipt) is run end to end.
 
 from __future__ import annotations
 
+import importlib
 import json
 import subprocess
 import sys
@@ -16,6 +17,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -198,6 +200,49 @@ def test_connector_search_help_mentions_registry() -> None:
     assert result.returncode == 0, result.stderr or result.stdout
     assert "--kgs-path" in result.stdout
     assert "registry" in result.stdout.lower()
+
+
+class _EmbeddingResponse:
+    """Minimal stand-in for a requests response carrying an embeddings payload."""
+
+    status_code = 200
+
+    def __init__(self, payload: dict[str, object]) -> None:
+        self._payload = payload
+
+    def json(self) -> dict[str, object]:
+        return self._payload
+
+
+class _TimeoutFirstEmbeddingSession:
+    """Stub session: the first keyword times out, the second one succeeds."""
+
+    def __init__(self) -> None:
+        self.posts = 0
+
+    def post(
+        self, url: str, json: object | None = None, timeout: float | None = None
+    ) -> _EmbeddingResponse:
+        self.posts += 1
+        if self.posts == 1:
+            raise requests.Timeout("timed out")
+        return _EmbeddingResponse({"results": [{"id": "hit"}]})
+
+
+def test_connector_search_keeps_going_after_request_failure(tmp_path: Path) -> None:
+    """A transport error on one keyword records its error and searches the rest."""
+    module = importlib.import_module("08_connector_search")
+    kgs_path = tmp_path / "kgs.yaml"
+    kgs_path.write_text("kgs:\n  - shortname: biohealth\n", encoding="utf-8")
+    registry = module.OKNRegistry(session=_TimeoutFirstEmbeddingSession())
+
+    result = module.run_connector_search(
+        registry, ["timeout", "connects"], limit=1, kgs_path=kgs_path
+    )
+
+    assert result["graphs_considered"] == ["biohealth"]
+    assert result["queries"]["timeout"] == {"error": "timed out"}
+    assert result["queries"]["connects"] == [{"id": "hit"}]
 
 
 def test_research_workflow_help_lists_stages() -> None:
