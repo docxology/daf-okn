@@ -4,7 +4,8 @@ Deterministic matplotlib (Agg) figures built from the shared
 :class:`~daf_okn.core.graph.GraphDocument` contract:
 
 * :func:`plot_network` — spring/embedding layout of a graph document with
-  degree-scaled node sizes, top-N degree labels, and directed edge arrows.
+  node_type-colored, degree-scaled nodes, top-N degree labels, and directed
+  edge arrows.
 * :func:`plot_graph_catalog` — horizontal bar chart of registry graph
   shortnames (e.g. ``kgs.yaml`` snapshot dicts), counting the metadata
   fields present on each entry.
@@ -36,7 +37,33 @@ __all__ = ["network_figure_bytes", "plot_graph_catalog", "plot_network"]
 
 _LAYOUTS = ("spring", "circular", "kamada_kawai", "random")
 
-_NODE_COLOR = "#3b82f6"
+# Deterministic node_type → color table for the types the document/concept
+# adapters emit, plus an ordered fallback for custom frontmatter types.
+_NODE_TYPE_COLORS: dict[str, str] = {
+    "document": "#3b82f6",
+    "topic_concept": "#10b981",
+    "concept": "#8b5cf6",
+    "overview": "#f59e0b",
+    "index": "#ef4444",
+    "redirect": "#a16207",
+    "citation": "#06b6d4",
+    "citation_redirect": "#0e7490",
+    "uri": "#84cc16",
+    "literal": "#f97316",
+    "bnode": "#94a3b8",
+}
+_FALLBACK_TYPE_COLORS = (
+    "#be123c",
+    "#4f46e5",
+    "#0d9488",
+    "#ca8a04",
+    "#c026d3",
+    "#dc2626",
+    "#2563eb",
+    "#16a34a",
+    "#7c3aed",
+    "#db2777",
+)
 _EDGE_COLOR = "#64748b"
 _CATALOG_COLOR = "#0072B2"
 
@@ -54,9 +81,9 @@ def plot_network(
     """Render ``doc`` as a network figure and write it to ``path``.
 
     Nodes are positioned with the requested layout (deterministic for
-    ``spring``/``random`` via ``seed``), sized by degree, and only the
-    ``label_top`` highest-degree nodes are labelled. Directed graphs draw
-    edge arrows. Returns ``path``.
+    ``spring``/``random`` via ``seed``), colored by their ``node_type``
+    attribute, sized by degree, and only the ``label_top`` highest-degree
+    nodes are labelled. Directed graphs draw edge arrows. Returns ``path``.
     """
     data = network_figure_bytes(
         doc,
@@ -118,9 +145,10 @@ def _draw_network(
     if graph.number_of_nodes() == 0:
         return
     positions = _layout_positions(graph, layout, seed)
+    nodes = list(graph.nodes)
     degree = dict(graph.degree())
     max_degree = max(degree.values()) or 1
-    sizes = [node_size_scale * (0.35 + 0.65 * deg / max_degree) for deg in degree.values()]
+    sizes = [node_size_scale * (0.35 + 0.65 * degree[node] / max_degree) for node in nodes]
     nx.draw_networkx_edges(
         graph,
         positions,
@@ -132,9 +160,10 @@ def _draw_network(
     nx.draw_networkx_nodes(
         graph,
         positions,
+        nodelist=nodes,
         ax=ax,
         node_size=sizes,
-        node_color=_NODE_COLOR,
+        node_color=_node_colors(graph),
         edgecolors="black",
         linewidths=0.5,
     )
@@ -142,6 +171,25 @@ def _draw_network(
     labels = {node: _short_label(node) for node in top_nodes}
     if labels:
         nx.draw_networkx_labels(graph, positions, labels=labels, ax=ax, font_size=8)
+
+
+def _node_colors(graph: nx.DiGraph | nx.Graph) -> list[str]:
+    """Return one deterministic color per node, keyed by its ``node_type``.
+
+    Known adapter types use the pinned ``_NODE_TYPE_COLORS`` table. Custom
+    types get fallback colors in sorted type order, so the same graph always
+    paints the same way regardless of node insertion order.
+    """
+    node_types = [str(graph.nodes[node].get("node_type") or "concept") for node in graph.nodes]
+    custom_types = sorted(set(node_types) - set(_NODE_TYPE_COLORS))
+    colors = dict(_NODE_TYPE_COLORS)
+    colors.update(
+        {
+            name: _FALLBACK_TYPE_COLORS[index % len(_FALLBACK_TYPE_COLORS)]
+            for index, name in enumerate(custom_types)
+        }
+    )
+    return [colors[node_type] for node_type in node_types]
 
 
 def _layout_positions(graph: nx.DiGraph | nx.Graph, layout: str, seed: int) -> dict[Any, Any]:
