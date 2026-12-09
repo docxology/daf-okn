@@ -68,8 +68,10 @@ def test_node_colors_follow_node_type_deterministically() -> None:
     reversed_graph = GraphDocument(name="typed", nodes=list(reversed(nodes))).to_networkx(
         directed=True
     )
+    colors = _node_colors(reversed_graph)
     assert {
-        node: color for node, color in zip(reversed_graph.nodes, _node_colors(reversed_graph), strict=True)
+        node: color
+        for node, color in zip(reversed_graph.nodes, colors, strict=True)
     } == by_node
 
 
