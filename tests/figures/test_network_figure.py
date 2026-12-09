@@ -69,7 +69,7 @@ def test_node_colors_follow_node_type_deterministically() -> None:
         directed=True
     )
     assert {
-        node: color for node, color in zip(reversed_graph.nodes, _node_colors(reversed_graph))
+        node: color for node, color in zip(reversed_graph.nodes, _node_colors(reversed_graph), strict=True)
     } == by_node
 
 
