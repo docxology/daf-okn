@@ -91,7 +91,7 @@ rows = registry.sparql_rows(query, shortname="cognitive-kb")
 
 ## 4. Manuscript "Show, Not Tell"
 
-When editing manuscript markdown (e.g., `02_methodology.md`), use explicit, verifiable file paths instead of vague descriptions. Reviewers and future agents must be able to find the referenced code.
+When editing manuscript markdown (e.g., `02_architecture_and_contract.md`), use explicit, verifiable file paths instead of vague descriptions. Reviewers and future agents must be able to find the referenced code.
 
 **Forbidden (vague)**:
 ```markdown

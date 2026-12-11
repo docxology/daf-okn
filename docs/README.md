@@ -55,18 +55,21 @@ new project — they are what the repo's gates enforce:
 |---|---|---|
 | Thin-orchestrator: `scripts/` only I/O + orchestration, logic in `src/daf_okn/` | [`architecture.md`](architecture.md), [`style_guide.md`](style_guide.md) | code review |
 | Zero mocks: real data, `tmp_path`, injected session stubs | [`testing_philosophy.md`](testing_philosophy.md) | `grep -rn "unittest.mock\|MagicMock\|@patch" --include='*.py' tests/` |
-| ≥90% project coverage on `src/` | [`testing_philosophy.md`](testing_philosophy.md) | `--cov-fail-under=90` (canonical command below) |
+| ≥90% project coverage on `src/` | [`testing_philosophy.md`](testing_philosophy.md) | `bash scripts/gate.sh` (`fail_under = 90`, branch coverage) |
 | `docs/manuscript/config.yaml` declares every `{{TOKEN}}` | [`rendering_pipeline.md`](rendering_pipeline.md), [`syntax_guide.md`](syntax_guide.md) | `test_all_manuscript_tokens_are_generated` |
 | Deterministic outputs (fixed seeds); everything in `output/` regeneratable | [`output_conventions.md`](output_conventions.md) | reproducibility checks |
 
-**Prerequisite to know:** the test gate is the **direct** command below (a
-green exit with 0 collected tests is not a pass). See
-[`troubleshooting.md`](troubleshooting.md).
+**Prerequisite to know:** the gate is `bash scripts/gate.sh` — `ruff check .`,
+`mypy -p daf_okn`, then pytest with the 90% branch-coverage floor. A green exit
+with 0 collected tests is not a pass. See [`troubleshooting.md`](troubleshooting.md).
 
 ## Verification Commands
 
 ```bash
-# Tests pass + coverage ≥90%
+# Full gate: ruff, mypy, then pytest with the 90% branch-coverage floor
+bash scripts/gate.sh
+
+# Test and coverage check alone
 uv run pytest tests/ \
     --cov=src --cov-fail-under=90 -q
 
