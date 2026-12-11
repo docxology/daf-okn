@@ -44,3 +44,14 @@ The disposable `docxology/template` checkout is pinned at
 `8b2af45ba858e8419e1d9452610c261344ee8e6c`. Register this repository's candidate as
 `projects/working/daf-okn` and run the manuscript stages from the
 template root.
+
+
+## Reproducible render notes
+
+- `docs/manuscript/scripts/build_figure_registry.py` derives the Stage 04
+  figure registry from the labeled figure blocks and rendered PNGs. It is
+  run between the two Stage 03 passes.
+- `docs/manuscript/preamble.md` pins 0.5in page margins so the template
+  keeps the compact layout instead of injecting its 0.75in default.
+- Mermaid rendering needs Node 24 first on `PATH` with `NODE_OPTIONS` and
+  `NODE_PATH` cleared.

@@ -34,7 +34,7 @@ stateDiagram-v2
 ```
 <!-- alt: A capture is verified by replay, verified inputs feed an offline explanation, and a check step recomputes it; a digest or inventory mismatch ends in refusal instead of producing support. -->
 
-*Custody states: capture, byte-verified replay, offline explanation, and byte-for-byte recheck; a mismatch is a terminal refusal, not a degraded explanation*
+*Custody states: capture, byte-verified replay, offline explanation, and byte-for-byte recheck; a mismatch is a terminal refusal, not a degraded explanation.*
 
 :::
 
@@ -66,7 +66,7 @@ flowchart TD
 ```
 <!-- alt: A graph document is validated; a bad shortname or an escaping or aliased destination stops all writes, while serializer diagnostics still produce a draft marked for no upload. -->
 
-*The write gate: two early refusals that write nothing, and one diagnostic path that writes an explicitly marked draft*
+*The write gate: two early refusals that write nothing, and one diagnostic path that writes an explicitly marked draft.*
 
 :::
 
