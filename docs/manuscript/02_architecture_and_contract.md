@@ -25,7 +25,7 @@ flowchart LR
 ```
 <!-- alt: Two input paths, the registry catalog and a markdown vault, feed stages that write a snapshot, a graph document and an analysis report; the report feeds manuscript hydration, while the graph document feeds figure rendering and packaging. -->
 
-*Stage graph of the implemented pipeline: registry and vault inputs converge on a graph document and one analysis report, which in turn feeds hydration, visualization and packaging*
+*Stage graph of the implemented pipeline: registry and vault inputs converge on a graph document and one analysis report, which in turn feeds hydration, visualization and packaging.*
 
 :::
 
@@ -71,7 +71,7 @@ flowchart TD
 ```
 <!-- alt: Bound RDF terms branch by term type into three identifier encodings, converge on node and edge records, and then split into a simple projection used for metrics and a multigraph projection that preserves record positions. -->
 
-*Import and projection: term type determines the identifier encoding, and the record list is the parent of both projections; identity is fixed before any measurement*
+*Import and projection: term type determines the identifier encoding, and the record list is the parent of both projections; identity is fixed before any measurement.*
 
 :::
 
@@ -95,7 +95,7 @@ $$ {#eq:mean_degree}
 
 Triangles are counted on the undirected simple projection; betweenness and degree centrality are computed on the directed simple projection. `top_central_nodes` ranks by betweenness (or by degree centrality when centralities are disabled), truncates to `top_k` (default five), and breaks ties by node identifier, so equal scores have one deterministic order.
 
-::: {.proposition #prop:deterministic_ranking}
+::: {.proposition #prop:deterministic_ranking title="Deterministic ranking"}
 For a fixed document, fixed metric settings and a fixed library version, `compute_metrics` is a pure function: it constructs no random state, iterates nodes in record order, and applies a total order to the ranking via the pair $(-\text{score}, \text{id})$. The written report is therefore byte-stable for those inputs, and any change in the report is attributable to a change in the graph, the settings or the library.
 :::
 
