@@ -17,7 +17,7 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 - **Deterministic results**
 
 All test files live in cluster subdirectories mirroring
-`src/daf_okn/` (`core/`, `dashboard/`, `analysis/`,
+`src/daf_okn/` (`core/`, `cli/`, `dashboard/`, `analysis/`,
 `figures/`) per SUBMODULAR-CODE-2.
 
 | File | Focus |
@@ -27,6 +27,12 @@ All test files live in cluster subdirectories mirroring
 | `core/test_invariants.py` | `validate_graph` / `graph_stats` |
 | `core/test_cognitive_adapter.py` | Vault dialect parsing and graph building |
 | `core/test_rdf.py` | Standard-vocabulary RDF: vocabulary mapping, round trips, determinism |
+| `core/test_keyword_terms.py` | Exact reviewed subject-term lookup; ambiguous or unknown tags stay local |
+| `core/test_alignment.py` | Reviewed SKOS mappings: `checked_iri` host forms, unsafe IRI rejection, strict review records |
+| `core/test_rdf_submission.py` | `bundle-rdf` custody: manifest/topic ownership, review aids, symlink and fault rejection |
+| `core/test_lakefs_cognitive.py` | Local landing-zone server: canonical-byte staging, reviewed-base replacement, dirty/concurrent `develop` |
+| `core/test_join_evidence.py` | Independent term/bag/origin oracles for the pure evidence projection |
+| `core/test_join_report.py` | Current document/topic reports and byte-preserved historical summaries |
 | `core/test_contribute.py` | Registry entry fields, contribution package, `package` CLI |
 | `core/test_project_metadata.py` | One version across metadata files; nothing machine-specific shipped |
 | `cli/test_cli.py` | The `daf-okn` command line, run against real files in `tmp_path` |
@@ -36,6 +42,9 @@ All test files live in cluster subdirectories mirroring
 | `core/test_runtime.py` | `core/_runtime.py` helpers (logger, figure-data persistence) |
 | `core/test_stack_roster.py` | `daf-stack` roster parsing and offline membership checks |
 | `analysis/test_graph_metrics.py` | `compute_metrics` and metric helpers |
+| `analysis/test_cross_graph.py` | `join` capture and offline replay against a local HTTP endpoint |
+| `analysis/test_join_explanation.py` | Offline `explain-join` support evidence: real files, RDF/SPARQL and local-HTTP controls |
+| `analysis/test_artifact_status.py` | `status` observations and stale/malformed evidence negative controls |
 | `analysis/test_scripts_smoke.py` | Subprocess smoke for auxiliary scripts (`generate_api_docs.py`, `00_preflight.py`) |
 | `figures/test_network_figure.py` | Deterministic PNG figure builders |
 | `dashboard/test_dashboard_dafokn.py` | Dashboard payload + static HTML CLI end to end |

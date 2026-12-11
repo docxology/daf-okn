@@ -24,8 +24,20 @@ If you ever feel the urge to mock something in a test for `src/`, treat it as a 
 | `tests/core/test_stack_roster.py` | `daf-stack` roster parsing and offline membership checks (`stack-health`) |
 | `tests/core/test_project_paths.py` | `resolve_project_root` and context overrides |
 | `tests/core/test_runtime.py` | `core/_runtime.py` helpers |
+| `tests/core/test_rdf.py` | Standard-vocabulary RDF: vocabulary mapping, round trips, determinism |
+| `tests/core/test_keyword_terms.py` | Exact reviewed subject-term lookup; ambiguous or unknown tags stay local |
+| `tests/core/test_alignment.py` | Reviewed SKOS mappings: `checked_iri` host forms, unsafe IRI rejection, strict review records |
+| `tests/core/test_rdf_submission.py` | `bundle-rdf` custody: manifest/topic ownership, review aids, symlink and fault rejection |
+| `tests/core/test_lakefs_cognitive.py` | Local landing-zone server: canonical-byte staging, reviewed-base replacement, dirty/concurrent `develop` |
+| `tests/core/test_project_metadata.py` | Release hygiene: one version across metadata files; nothing machine-specific shipped |
+| `tests/core/test_join_evidence.py` | Independent term/bag/origin oracles for the pure evidence projection |
+| `tests/core/test_join_report.py` | Current document/topic reports and byte-preserved historical summaries |
+| `tests/cli/test_cli.py` | The `daf-okn` command line against real files in `tmp_path`; no network |
 | `tests/analysis/test_graph_metrics.py` | `compute_metrics` and metric helpers |
 | `tests/analysis/test_scripts_smoke.py` | Subprocess smoke (`generate_api_docs.py`, `00_preflight.py`) |
+| `tests/analysis/test_cross_graph.py` | `join` capture and offline replay against a local HTTP endpoint |
+| `tests/analysis/test_join_explanation.py` | Offline `explain-join` support evidence: real files, RDF/SPARQL and local-HTTP controls |
+| `tests/analysis/test_artifact_status.py` | `status` observations and stale/malformed evidence negative controls |
 | `tests/figures/test_network_figure.py` | Deterministic PNG builders, layout validation |
 | `tests/dashboard/test_dashboard_dafokn.py` | Payload contract, capped tables, static HTML CLI end to end |
 
