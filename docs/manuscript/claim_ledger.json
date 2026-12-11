@@ -1,0 +1,166 @@
+{
+  "claims": [
+    {
+      "claim_id": "number-1",
+      "kind": "number",
+      "value": 1.1,
+      "source": "manuscript claim in 02_architecture_and_contract.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
+    },
+    {
+      "claim_id": "number-2",
+      "kind": "number",
+      "value": 400,
+      "source": "manuscript claim in 02_architecture_and_contract.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
+    },
+    {
+      "claim_id": "number-3",
+      "kind": "number",
+      "value": 10000,
+      "source": "manuscript claim in 03_operations_and_failure_modes.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+    },
+    {
+      "claim_id": "number-4",
+      "kind": "number",
+      "value": 32,
+      "source": "manuscript claim in 03_operations_and_failure_modes.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+    },
+    {
+      "claim_id": "number-5",
+      "kind": "number",
+      "value": 400,
+      "source": "manuscript claim in 03_operations_and_failure_modes.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+    },
+    {
+      "claim_id": "number-6",
+      "kind": "number",
+      "value": 50000,
+      "source": "manuscript claim in 03_operations_and_failure_modes.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+    },
+    {
+      "claim_id": "number-7",
+      "kind": "number",
+      "value": 64,
+      "source": "manuscript claim in 03_operations_and_failure_modes.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+    },
+    {
+      "claim_id": "citation-1",
+      "kind": "citation",
+      "value": "def:statement",
+      "source": "manuscript claim in 01_scope_and_definitions.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/01_scope_and_definitions.md"
+    },
+    {
+      "claim_id": "citation-2",
+      "kind": "citation",
+      "value": "def:structural_problem",
+      "source": "manuscript claim in 01_scope_and_definitions.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/01_scope_and_definitions.md"
+    },
+    {
+      "claim_id": "citation-3",
+      "kind": "citation",
+      "value": "prop:record_partition",
+      "source": "manuscript claim in 01_scope_and_definitions.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/01_scope_and_definitions.md"
+    },
+    {
+      "claim_id": "citation-4",
+      "kind": "citation",
+      "value": "def:graph_document",
+      "source": "manuscript claim in 02_architecture_and_contract.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
+    },
+    {
+      "claim_id": "citation-5",
+      "kind": "citation",
+      "value": "prop:deterministic_ranking",
+      "source": "manuscript claim in 02_architecture_and_contract.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
+    },
+    {
+      "claim_id": "citation-6",
+      "kind": "citation",
+      "value": "def:admissible_package",
+      "source": "manuscript claim in 03_operations_and_failure_modes.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+    },
+    {
+      "claim_id": "citation-7",
+      "kind": "citation",
+      "value": "def:structural_problem",
+      "source": "manuscript claim in 03_operations_and_failure_modes.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+    },
+    {
+      "claim_id": "citation-8",
+      "kind": "citation",
+      "value": "def:projection",
+      "source": "manuscript claim in 04_evidence_and_verification.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/04_evidence_and_verification.md"
+    },
+    {
+      "claim_id": "citation-9",
+      "kind": "citation",
+      "value": "prop:deterministic_ranking",
+      "source": "manuscript claim in 04_evidence_and_verification.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/04_evidence_and_verification.md"
+    },
+    {
+      "claim_id": "citation-10",
+      "kind": "citation",
+      "value": "def:capture",
+      "source": "manuscript claim in 06_glossary.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/06_glossary.md"
+    },
+    {
+      "claim_id": "citation-11",
+      "kind": "citation",
+      "value": "def:structural_problem",
+      "source": "manuscript claim in 06_glossary.md",
+      "source_tier": "manuscript_claim",
+      "freshness": "active",
+      "artifact_path": "docs/manuscript/06_glossary.md"
+    }
+  ]
+}
