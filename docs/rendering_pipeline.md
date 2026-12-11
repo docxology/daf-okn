@@ -76,7 +76,6 @@ uv run python scripts/00_preflight.py
 uv run --locked --with scipy==1.17.1 python scripts/10_research_workflow.py --cognitive-repo "$cognitive_vault"
 uv run python scripts/09_provenance_record.py --graph output/data/cognitive_kg.json --preset cognitive-kb
 uv run python scripts/z_generate_manuscript_variables.py
-cp docs/manuscript/figure_registry.json output/figures/figure_registry.json
 ```
 
 Inspect `output/data/graph_report.json` for analysis problems and
@@ -94,11 +93,14 @@ Register the checkout as a project leaf from the Template checkout.
 ```bash
 git clone https://github.com/docxology/template.git
 cd template
-git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
+git checkout --detach 8b2af45ba858e8419e1d9452610c261344ee8e6c
 export UV_PYTHON=3.14.10
 uv sync --locked --no-dev
 mkdir -p projects/working
 ln -s "$daf_okn_root" projects/working/daf-okn
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/daf-okn --skip-manuscript-hydration
+# In the daf-okn checkout: derive the figure registry from the rendered Mermaid PNGs.
+(cd "$daf_okn_root" && uv run python docs/manuscript/scripts/build_figure_registry.py)
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/daf-okn --skip-manuscript-hydration
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/daf-okn
 ```
@@ -106,13 +108,18 @@ uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/
 Pass `--skip-manuscript-hydration` because the preceding DAF-OKN command
 has already produced the resolved chapters. Stage 03 locates the source
 configuration, preamble, and bibliography in `docs/manuscript/` and uses the
-generated chapters in `output/manuscript/`. Stage 04 uses the project and its
-tracked source to validate the render and write provenance. The figure registry
-links the two manuscript labels to the generated PNGs checked in Stage 04.
+generated chapters in `output/manuscript/`. The manuscript README records the
+pinned template's two-pass Stage 03 order;
+`docs/manuscript/scripts/build_figure_registry.py` runs between the passes. It
+derives `output/figures/figure_registry.json` from the labeled figure Divs and
+the rendered `output/figures/mermaid_inline/*.png`, and prints
+`registry=N pngs=M`. It leaves each `filename` empty when those counts differ,
+so check its output before Stage 04. Stage 04 uses the project and its tracked
+source to validate the render and write provenance.
 
 Open `output/pdf/daf-okn_combined.pdf` and `output/web/index.html` inside the
-DAF-OKN checkout. Verify the ordered sections, bibliography, both figures,
-and links to the graph metrics table. Check for unresolved result tokens.
+DAF-OKN checkout. Verify the ordered sections, bibliography, every authored
+figure, and links to the graph metrics table. Check for unresolved result tokens.
 Keep `output/reports/manuscript_composition.json`, `validation_report.json`,
 and `rendered_provenance.json` with the readers so the input order, checks,
 and render fingerprints are available for review.
