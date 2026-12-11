@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build output/figures/figure_registry.json for a manuscript candidate."""
 from __future__ import annotations
 
@@ -14,7 +13,10 @@ NUMERIC = re.compile(r"^\d+[a-z]?_.+\.md$")
 
 
 def main() -> int:
-    project = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[3]
+    if len(sys.argv) > 1:
+        project = Path(sys.argv[1]).resolve()
+    else:
+        project = Path(__file__).resolve().parents[3]
     manuscript = project / "docs/manuscript"
     if not manuscript.is_dir():
         manuscript = project / "manuscript"
