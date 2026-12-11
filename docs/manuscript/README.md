@@ -1,31 +1,38 @@
 # `daf_okn` Manuscript — OKN Pull, Analyze, Visualize, Contribute
 
-The manuscript documents the DAF-OKN workflow and the Cognitive Knowledge Base
-case study. DAF-OKN derives the measured values from the graph analysis report
-and writes resolved chapters under `output/manuscript/`. Follow the
+The manuscript is a technical report on the implemented `daf-okn` system. It
+records the registry client, the graph-document contract, measurement, custody
+of captured evidence, the contribution gate and the manuscript-variable
+protocol, and it reports the cognitive-graph case study through generated
+tokens. DAF-OKN derives the measured values from the graph analysis report and
+writes resolved chapters under `output/manuscript/`. Follow the
 [pinned rendering guide](../rendering_pipeline.md) to build and validate the
 PDF and HTML.
 
-## Manuscript Structure
+## Manuscript structure
 
-- `00_abstract.md`: Abstract; case-study numbers via `scripts/z_generate_manuscript_variables.py`.
-- `01_introduction.md`: OKN registry context, contributions, reader's guide.
-- `02_methodology.md`: Workflow stages (pull → export → analyze → visualize), the `GraphDocument` model, invariants, metrics, packaging.
-- `03_results.md`: Registry catalog + cognitive-graph case study; both figures and the token-driven metrics table.
-- `04_conclusion.md`: What the chain demonstrates; limitations.
-- `05_experimental_setup.md`: Configuration surface, environment, pipeline ordering.
-- `06_reproducibility.md`: Config hash, artifact chain, reproduction commands.
-- `07_scope_and_related_work.md`: Scope boundaries, related literature.
-- `99_references.md`: Citation list generated from [`references.bib`](references.bib).
+- `00_abstract.md`: claim, section map, hydrated result sentence.
+- `01_scope_and_definitions.md`: OKN context, engineering problem, threat model, definitions and propositions.
+- `02_architecture_and_contract.md`: layers, registry client, term-preserving import, report contract, hydration.
+- `03_operations_and_failure_modes.md`: entry points, capture/replay/explanation, contribution gate, failure table.
+- `04_evidence_and_verification.md`: measured quantities, runtime provenance, artifact chain, checks and their limits.
+- `05_limitations_and_discussion.md`: explicit limits; what the contract pattern does and does not transfer.
+- `06_glossary.md`: fixed terminology.
+- `99_references.md`: citation list generated from [`references.bib`](references.bib).
 
-## AI Agent Directives
+Every figure is an authored Mermaid diagram inside a labeled Div with an
+authored alternative; no figure image is required to render the report.
 
-If you are an AI agent operating in this repository, you **MUST** read [`AGENTS.md`](AGENTS.md) before editing prose: it defines the token protocol, the figure registry, and the zero-fabrication rule.
+## AI agent directives
+
+An AI agent editing prose **must** read [`AGENTS.md`](AGENTS.md) first: it
+defines the token protocol, the construct protocol, and the zero-fabrication
+rule.
 
 ## See also
 
-- [`SYNTAX.md`](SYNTAX.md) — Pandoc citation/cross-reference conventions and the token table.
-- [`figure_registry.json`](figure_registry.json) — figure labels, output filenames, and alt text.
-- [`config.yaml`](config.yaml) — `variables:` block reference map of the manuscript tokens.
+- [`SYNTAX.md`](SYNTAX.md) — construct and token registries.
+- [`figure_registry.json`](figure_registry.json) — registry for any future generated image figure (currently empty).
+- [`config.yaml`](config.yaml) — paper metadata and the `variables:` reference map.
 - [`../syntax_guide.md`](../syntax_guide.md) — complete token protocol.
 - [`../../AGENTS.md`](../../AGENTS.md) — project agent rules.
