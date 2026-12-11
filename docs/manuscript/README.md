@@ -36,3 +36,11 @@ rule.
 - [`config.yaml`](config.yaml) — paper metadata and the `variables:` reference map.
 - [`../syntax_guide.md`](../syntax_guide.md) — complete token protocol.
 - [`../../AGENTS.md`](../../AGENTS.md) — project agent rules.
+
+
+## Template build pin
+
+The disposable `docxology/template` checkout is pinned at
+`8b2af45ba858e8419e1d9452610c261344ee8e6c`. Register this repository's candidate as
+`projects/working/daf-okn` and run the manuscript stages from the
+template root.
