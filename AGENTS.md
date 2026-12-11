@@ -23,6 +23,7 @@ controls for verifier-like gates.
 | `core/registry.py` | `OKNRegistry`: list/get graphs over `kgs.yaml`, per-graph/federation SPARQL, TPF fragments, VoID endpoints, embeddings; `RegistryError` on HTTP ≥ 400; no I/O at import; injected `requests.Session` | `scripts/pull_registry.py` |
 | `core/invariants.py` | `validate_graph` (empty/duplicate ids, dangling endpoints, self-loops) and `graph_stats` | — |
 | `core/cognitive_adapter.py` | Obsidian-vault parser: `parse_frontmatter`, wiki links, semantic relations, `build_cognitive_graph`, `export_cognitive_kb` | `scripts/export_cognitive.py` |
+| `core/keyword_terms.py` | Reviewed external subject terms (`KeywordTerm`, `KEYWORD_TERMS`): exact source-tag lookup, `keyword_iri`, provenance validation | used by `core/rdf.py` |
 | `core/alignment.py` | Validates source-reviewed SKOS mappings without network I/O | — |
 | `core/join_evidence.py` | Pure assertion-path projection over replay-verified, semantically validated inputs | — |
 | `core/join_report.py` | Pure Markdown rendering for captured cross-graph join results | `daf-okn join` |

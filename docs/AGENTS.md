@@ -22,6 +22,7 @@ Technical guide for `docs/` — the operational rulebook for AI agents and devel
 | `output_inventory.md` | Producer/consumer graph for pipeline artifacts | ~100 | Comprehensive |
 | `forking_guide.md` | Fork workflow, required-vs-aesthetic, friction-point table | ~120 | Comprehensive |
 | `rendering_pipeline.md` | Research workflow → manuscript variables; rendering notes; config.yaml controls; troubleshooting | ~120 | Comprehensive |
+| `standalone.md` | Publication metadata and the post-fork changes a standalone copy makes | — | Current |
 | `style_guide.md` | 7 rules: Zero-Mock, Module Layering, Thin Orchestrator, Show-Not-Tell, Explicit Paths, Type Hints, Error Messages | ~190 | Comprehensive |
 | `syntax_guide.md` | Markdown links, LaTeX refs, all `{{VARIABLE}}` tokens, figure label registry, adding variables/figures | ~200 | Comprehensive |
 
