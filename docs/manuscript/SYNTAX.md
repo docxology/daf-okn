@@ -1,187 +1,151 @@
 # Manuscript Syntax Reference (daf_okn)
 
-Project-specific overlay on the canonical [`docs/syntax_guide.md`](../syntax_guide.md) — read that file first; this file documents the **daf_okn**-specific figure registry, equation labels, and `{{TOKEN}}` table.
+Project-specific overlay on the canonical [`docs/syntax_guide.md`](../syntax_guide.md), the template's manuscript semantics conventions, and the [hydration and render guide](../rendering_pipeline.md). It records this manuscript's **label registries** and the `{{TOKEN}}` table.
 
-## Citation Syntax (Pandoc)
-
-```markdown
-<!-- Single citation -->
-[@peng2011reproducible]
-
-<!-- Multiple citations -->
-[@peng2011reproducible; @hogan2021knowledge]
-
-<!-- Citation with locator -->
-[@sparql2013, §2]
-
-<!-- Narrative citation -->
-@peng2011reproducible argues that...
-```
-
-All citation keys must exist in [`references.bib`](references.bib). If you render with Pandoc, `--natbib` converts `[@key]` to the right LaTeX cite command automatically; **never** write raw `\cite{}` in Markdown.
-
-## Equation Environments
+## Citations (Pandoc)
 
 ```markdown
-<!-- Numbered equation with label -->
-\begin{equation}
-\label{eq:density}
-d = \frac{m}{n\,(n-1)}
-\end{equation}
-
-<!-- Reference in text -->
-[@eq:density] gives the density.
+[@peng2011reproducible]                          <!-- parenthetical -->
+[@sparql2013; @rdf11concepts]                    <!-- multiple -->
+@peng2011reproducible argues that...             <!-- narrative -->
 ```
 
-Reference equations with `[@eq:label]` (parenthetical) or `@eq:label` (narrative). **Never** use raw LaTeX `\ref` / `\eqref` macros in Markdown source — the Pandoc bracket form renders portably across PDF / HTML in Pandoc.
+Every key must exist in [`references.bib`](references.bib). Never write raw `\cite{}`.
 
-### Equation label registry
+## Equations
+
+```markdown
+$$
+d = \frac{m}{n\,(n-1)},
+$$ {#eq:density}
+```
+
+Reference as `[@eq:density]`. Labels sit on the closing delimiter line.
 
 | Label | Equation | Source file |
 |---|---|---|
-| `{#eq:density}` | $d = m / (n(n-1))$ | `02_methodology.md` |
-| `{#eq:mean_degree}` | $\bar{k} = 2m/n$ | `02_methodology.md` |
+| `{#eq:record_partition}` | $m = s + \delta,\; s = p + \pi$ | `01_scope_and_definitions.md` |
+| `{#eq:density}` | $d = m / (n(n-1))$ | `02_architecture_and_contract.md` |
+| `{#eq:mean_degree}` | $\bar{k} = 2m/n$ | `02_architecture_and_contract.md` |
 
-## Figure References
+## Definitions and propositions
+
+Numbered by the template's `formalism.lua` filter; never write the number.
 
 ```markdown
-<!-- Figure with label -->
-![Registry catalog bar chart](../../output/figures/registry_catalog.png){#fig:registry_catalog width=95%}
-
-<!-- Reference in text -->
-[@fig:registry_catalog] demonstrates...
+::: {.definition #def:label title="Optional title"}
+Body.
+:::
 ```
 
-- Images must exist in `output/figures/` when you render — both are produced by workflow stage 4 (`scripts/10_research_workflow.py`, `visualize` stage)
-- Use `width=` or `height=` to control sizing (prevents float-too-large warnings)
-- Captions are self-contained — they appear in the rendered document and as alt text in HTML
-
-### Figure label registry
-
-| Label | PNG filename | Generator in `src/daf_okn/figures/` (orchestrated via `scripts/10_research_workflow.py`) |
+| Label | Kind | Source file |
 |---|---|---|
-| `{#fig:registry_catalog}` | `output/figures/registry_catalog.png` | `plot_graph_catalog()` |
-| `{#fig:cognitive_network}` | `output/figures/cognitive_network.png` | `plot_network()` |
+| `{#def:graph_document}` | definition | `01_scope_and_definitions.md` |
+| `{#def:statement}` | definition | `01_scope_and_definitions.md` |
+| `{#def:projection}` | definition | `01_scope_and_definitions.md` |
+| `{#def:structural_problem}` | definition | `01_scope_and_definitions.md` |
+| `{#def:capture}` | definition | `03_operations_and_failure_modes.md` |
+| `{#def:admissible_package}` | definition | `03_operations_and_failure_modes.md` |
+| `{#prop:record_partition}` | proposition | `01_scope_and_definitions.md` |
+| `{#prop:deterministic_ranking}` | proposition | `02_architecture_and_contract.md` |
 
-## Table References
+## Figures
+
+Every figure is an authored Mermaid diagram in a fenced Div with an `<!-- alt: ... -->` line and a one-line italic caption. No rendered image file is required.
+
+````markdown
+::: {#fig:label}
+
+```mermaid
+flowchart LR
+  A["input"] --> B["output"]
+```
+<!-- alt: One arrow runs from the input to the output. -->
+
+*Caption.*
+
+:::
+````
+
+| Label | Content | Source file |
+|---|---|---|
+| `{#fig:pipeline_stages}` | registry/vault inputs to report, hydration, figures, packaging | `02_architecture_and_contract.md` |
+| `{#fig:identity_projection}` | RDF term encodings and the two projections | `02_architecture_and_contract.md` |
+| `{#fig:capture_state}` | capture, replay, explanation and recheck states | `03_operations_and_failure_modes.md` |
+| `{#fig:package_gate}` | contribution write gate and diagnostic draft | `03_operations_and_failure_modes.md` |
+| `{#fig:artifact_chain}` | artifact custody chain to rendered editions | `04_evidence_and_verification.md` |
+
+The pipeline still writes `output/figures/registry_catalog.png` and `output/figures/cognitive_network.png` (`src/daf_okn/figures/network_figure.py`). They are not embedded in this edition; [`figure_registry.json`](figure_registry.json) is therefore empty, and any future image figure must add a registry record with explicit `alt_text`.
+
+## Tables
 
 ```markdown
 | Quantity | Value |
-|-----------|-----------|
-| Nodes     | {{NODE_COUNT}} |
+|---|---|
+| Nodes | {{NODE_COUNT}} |
 
-: Structural metrics of the analyzed graph. {#tbl:graph_metrics}
-
-<!-- Reference in text -->
-[@tbl:graph_metrics] shows...
+: Caption. {#tbl:label}
 ```
 
-### Table label registry
+The caption line follows the table with no blank line. Reference as `[@tbl:label]`.
 
 | Label | Caption summary | Source file |
 |---|---|---|
-| `{#tbl:graph_metrics}` | Structural metrics of the analyzed cognitive graph | `03_results.md` |
+| `{#tbl:client_surfaces}` | registry surfaces, methods, failure contracts | `02_architecture_and_contract.md` |
+| `{#tbl:report_blocks}` | analysis report schema and consumers | `02_architecture_and_contract.md` |
+| `{#tbl:failure_modes}` | failure conditions, detection, effects | `03_operations_and_failure_modes.md` |
+| `{#tbl:graph_metrics}` | measured quantities, tokens, report fields | `04_evidence_and_verification.md` |
+| `{#tbl:environment}` | runtime provenance | `04_evidence_and_verification.md` |
 
-## Section Labels
+## Sections
 
-Every H1 in this manuscript carries a `{#sec:<name>}` label so cross-section references (`[@sec:methodology]`) survive reordering:
-
-| File | Section H1 | Label |
+| File | H1 | Label |
 |---|---|---|
 | `00_abstract.md` | Abstract | `{#sec:abstract}` |
-| `01_introduction.md` | Introduction | `{#sec:introduction}` |
-| `02_methodology.md` | Methodology | `{#sec:methodology}` |
-| `03_results.md` | Results | `{#sec:results}` |
-| `04_conclusion.md` | Conclusion | `{#sec:conclusion}` |
-| `05_experimental_setup.md` | Experimental Setup | `{#sec:experimental_setup}` |
-| `06_reproducibility.md` | Reproducibility Certification | `{#sec:reproducibility}` |
-| `07_scope_and_related_work.md` | Scope, Related Work, and Positioning | `{#sec:scope}` |
+| `01_scope_and_definitions.md` | Scope, Definitions, and Problem Model | `{#sec:scope}` |
+| `02_architecture_and_contract.md` | Architecture and Contract | `{#sec:architecture}` |
+| `03_operations_and_failure_modes.md` | Operations and Failure Modes | `{#sec:operations}` |
+| `04_evidence_and_verification.md` | Evidence and Verification | `{#sec:evidence}` |
+| `05_limitations_and_discussion.md` | Limitations and Discussion | `{#sec:limitations}` |
+| `06_glossary.md` | Glossary | `{#sec:glossary}` |
 | `99_references.md` | References | `{#sec:references}` |
 
-## Preamble (if you render with Pandoc/XeLaTeX)
-
-[`preamble.md`](preamble.md) lists LaTeX packages in a fenced `latex` block. This repository does not consume it; if you render with Pandoc and XeLaTeX, you can extract that block and pass it as a header include:
-
-```markdown
----
-header-includes:
-  - \usepackage{amsmath}
-  - \usepackage[capitalise,noabbrev]{cleveref}
-  - \usepackage{natbib}
----
-```
-
-- Changes to tolerance/hfuzz affect line-breaking globally
-- Do **not** duplicate package imports your own toolchain already adds
-
-## BibTeX Entry Format
-
-```bibtex
-@article{peng2011reproducible,
-  author  = {Peng, Roger D.},
-  title   = {Reproducible Research in Computational Science: Really?},
-  journal = {Science},
-  year    = {2011},
-  volume  = {334},
-  number  = {6060},
-  pages   = {1226--1227}
-}
-```
-
-- Keys must be lowercase alphanumeric with optional underscores
-- Author names use `{Last, First}` or `{First Last}` format
-- All entries must have at minimum: `author`, `title`, `year`
-
-## Section Numbering
-
-```text
-00_abstract.md              → Abstract (unnumbered in Pandoc output)
-01_introduction.md          → Section 1
-02_methodology.md           → Section 2
-03_results.md               → Section 3
-04_conclusion.md            → Section 4
-05_experimental_setup.md    → Section 5
-06_reproducibility.md       → Section 6
-07_scope_and_related_work.md → Section 7
-99_references.md            → References (Pandoc--natbib bibliography)
-```
-
-If you assemble the chapters yourself, use lexicographic file order. The `00_` prefix ensures the abstract renders first; `99_` ensures the references come last.
+Assembly is lexicographic; `00_` renders first and `99_` last. Never number headings by hand.
 
 ## `{{TOKEN}}` table
 
-Token values are produced by `src/daf_okn/core/manuscript_variables.py::generate_variables()` from `docs/manuscript/config.yaml` (listed in its `variables:` reference map) and `output/data/graph_report.json`; the authoritative list is the generator's return value. The regression test `tests/core/test_manuscript_variables.py::test_all_manuscript_tokens_are_generated` reads every `docs/manuscript/*.md` file and fails CI on any token used in prose that the generator does not emit.
+Values come from `src/daf_okn/core/manuscript_variables.py::generate_variables()` (config `docs/manuscript/config.yaml` + `output/data/graph_report.json`). The regression test `tests/core/test_manuscript_variables.py::test_all_manuscript_tokens_are_generated` fails on any prose token the generator does not emit.
 
 | Token | Source | Used in |
 |---|---|---|
-| `{{CONFIG_TITLE}}` | `paper.title` | 06 |
+| `{{CONFIG_TITLE}}` | `paper.title` | 04 |
 | `{{CONFIG_SUBTITLE}}` | `paper.subtitle` | — |
-| `{{CONFIG_VERSION}}` | `paper.version` | 06 |
-| `{{CONFIG_FIRST_AUTHOR}}` | `authors[0].name` | 06 |
-| `{{CONFIG_KEYWORDS}}` | comma-joined `keywords` | 00, 03 |
-| `{{GRAPH_NAME}}` | `graph_report.graph_name` | 03 |
-| `{{NODE_COUNT}}` / `{{EDGE_COUNT}}` | `metrics.node_count` / `metrics.edge_count` | 00, 03 |
-| `{{DENSITY_PCT}}` | `metrics.density × 100` | 00, 03 |
-| `{{WEAKLY_CONNECTED_COMPONENTS}}` / `{{STRONGLY_CONNECTED_COMPONENTS}}` | `metrics.*_components` | 00, 03 |
-| `{{MEAN_DEGREE}}` | `metrics.mean_degree` | 00, 03 |
-| `{{TRIANGLE_COUNT}}` | `metrics.triangles` | 00, 03 |
-| `{{TOP_NODE_LABEL}}` / `{{TOP_NODE_CENTRALITY}}` | `metrics.top_central_nodes[0]` | 00, 03 |
-| `{{CONFIG_HASH}}` | SHA-256 of config.yaml (truncated) | 06 |
-| `{{GENERATION_TIMESTAMP}}` | generation time / `SOURCE_DATE_EPOCH` | 05 |
-| `{{PYTHON_VERSION}}` / `{{PLATFORM}}` | runtime | 05 |
-| `{{NETWORKX_VERSION}}` / `{{MATPLOTLIB_VERSION}}` | runtime | 05 |
+| `{{CONFIG_VERSION}}` | `paper.version` | 04 |
+| `{{CONFIG_FIRST_AUTHOR}}` | `authors[0].name` | 04 |
+| `{{CONFIG_KEYWORDS}}` | comma-joined `keywords` | 00 |
+| `{{GRAPH_NAME}}` | `graph_report.graph_name` | 04 |
+| `{{NODE_COUNT}}` / `{{EDGE_COUNT}}` | `metrics.node_count` / `metrics.edge_count` | 00, 04 |
+| `{{DENSITY_PCT}}` | `metrics.density × 100` | 00, 04 |
+| `{{WEAKLY_CONNECTED_COMPONENTS}}` / `{{STRONGLY_CONNECTED_COMPONENTS}}` | `metrics.*_components` | 00, 04 |
+| `{{MEAN_DEGREE}}` | `metrics.mean_degree` | 00, 04 |
+| `{{TRIANGLE_COUNT}}` | `metrics.triangles` | 00, 04 |
+| `{{TOP_NODE_LABEL}}` / `{{TOP_NODE_CENTRALITY}}` | `metrics.top_central_nodes[0]` | 00, 04 |
+| `{{CONFIG_HASH}}` | SHA-256 of `config.yaml` (truncated) | 04 |
+| `{{GENERATION_TIMESTAMP}}` | generation time / `SOURCE_DATE_EPOCH` | 04 |
+| `{{PYTHON_VERSION}}` / `{{PLATFORM}}` | runtime | 04 |
+| `{{NETWORKX_VERSION}}` / `{{MATPLOTLIB_VERSION}}` | runtime | 04 |
 
-**Zero-fabrication rule:** result-derived tokens show real values only after `output/data/graph_report.json` exists (pipeline mode); draft runs (`--allow-draft`) display `N/A` sentinels. Never hardcode a number that the pipeline computes.
+Draft mode (`--allow-draft`) emits `N/A` sentinels. Never hardcode a number the pipeline computes.
 
-## Prose Conventions
+## Prose conventions
 
-- No "In summary" or "In conclusion" at section ends (RASP standard)
-- Use active voice for methodology descriptions
-- Use explicit file paths when referencing code: `src/daf_okn/core/registry.py`, not "the registry module"
-- Keep paragraphs focused — one idea per paragraph
+- No "In summary" or "In conclusion" closers.
+- One idea per paragraph; active voice for behavior descriptions.
+- Name concrete paths (`src/daf_okn/core/graph.py`), not "the module".
+- Every label above is referenced at least once in prose; keep that invariant when adding or moving blocks.
 
-## See Also
+## See also
 
 - [`../syntax_guide.md`](../syntax_guide.md) — complete `{{TOKEN}}` protocol
-- [`AGENTS.md`](AGENTS.md) — RASP protocol and AI agent constraints
-- [`config.yaml`](config.yaml) — `variables:` reference map of this token table
+- [`AGENTS.md`](AGENTS.md) — manuscript editing rules
+- [`config.yaml`](config.yaml) — `variables:` reference map

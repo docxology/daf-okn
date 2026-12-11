@@ -1,108 +1,90 @@
 ---
 title: "Manuscript directory: daf_okn"
 type: "manuscript_guide"
-version: "0.2.0"
+version: "0.3.0"
 ---
 
 # Manuscript (`docs/manuscript/`)
 
-Repository-wide agent rules for this project live in [`../agent_instructions.md`](../agent_instructions.md). This file covers **manuscript-specific** editing: file roles, the `{{TOKEN}}` protocol, the figure protocol, and the section modification workflow.
+Repository-wide agent rules live in [`../agent_instructions.md`](../agent_instructions.md). This file covers **manuscript-specific** editing: file roles, the `{{TOKEN}}` protocol, the figure protocol, and what to change when analysis behavior changes.
 
-## File Inventory
+## File inventory
 
-| File / Pattern | Role | `{{TOKEN}}` Tokens | Figure References |
+| File | Role | Tokens | Labels |
 |---|---|---|---|
-| `00_abstract.md` | Abstract; the pipeline and the case-study summary | `CONFIG_KEYWORDS`, `DENSITY_PCT`, `EDGE_COUNT`, `MEAN_DEGREE`, `NODE_COUNT`, `STRONGLY_CONNECTED_COMPONENTS`, `TOP_NODE_CENTRALITY`, `TOP_NODE_LABEL`, `TRIANGLE_COUNT`, `WEAKLY_CONNECTED_COMPONENTS` | None |
-| `01_introduction.md` | OKN context, contributions, reader's guide | None | None |
-| `02_methodology.md` | Pipeline stages, graph model, metrics, packaging | None (`eq:density`, `eq:mean_degree`) | None |
-| `03_results.md` | Case-study results; both figures; the metrics table | `CONFIG_KEYWORDS`, `DENSITY_PCT`, `EDGE_COUNT`, `GRAPH_NAME`, `MEAN_DEGREE`, `NODE_COUNT`, `STRONGLY_CONNECTED_COMPONENTS`, `TOP_NODE_CENTRALITY`, `TOP_NODE_LABEL`, `TRIANGLE_COUNT`, `WEAKLY_CONNECTED_COMPONENTS` | `@fig:registry_catalog`, `@fig:cognitive_network` |
-| `04_conclusion.md` | Demonstrated capabilities, limitations | None | None |
-| `05_experimental_setup.md` | Configuration surface, environment, pipeline ordering | `CONFIG_KEYWORDS`, `GENERATION_TIMESTAMP`, `MATPLOTLIB_VERSION`, `NETWORKX_VERSION`, `PLATFORM`, `PYTHON_VERSION` | None |
-| `06_reproducibility.md` | Config hash, artifact chain, reproduction commands | `CONFIG_FIRST_AUTHOR`, `CONFIG_HASH`, `CONFIG_KEYWORDS`, `CONFIG_TITLE`, `CONFIG_VERSION`, `GENERATION_TIMESTAMP` | None |
-| `07_scope_and_related_work.md` | Scope boundaries, related literature | None | None |
-| `99_references.md` | Bibliography mechanics | None | None |
-| `config.yaml` | Paper metadata + a `variables:` reference map of the manuscript tokens | — | — |
-| `config.yaml.example` | Reference copy; shows the configurable fields | — | — |
-| `preamble.md` | Optional LaTeX preamble if you render with Pandoc/XeLaTeX | — | — |
-| `references.bib` | BibTeX bibliography | — | — |
-| `SYNTAX.md` | Citation, figure, equation, and token syntax reference | — | — |
-| `README.md` | Human quick-reference for this directory | — | — |
-| `AGENTS.md` | This file — agent technical directives | — | — |
+| `00_abstract.md` | Abstract; the claim, the threat model reference, the hydrated result sentence | graph tokens, `CONFIG_KEYWORDS` | `sec:abstract` |
+| `01_scope_and_definitions.md` | OKN context, engineering problem, threat model, definitions, propositions, reading guide | none | `sec:scope`, `def:graph_document`, `def:statement`, `def:projection`, `def:structural_problem`, `prop:record_partition`, `eq:record_partition` |
+| `02_architecture_and_contract.md` | Layers, registry client, term-preserving import, measurement and report contract, hydration | none | `sec:architecture`, `eq:density`, `eq:mean_degree`, `prop:deterministic_ranking`, `fig:pipeline_stages`, `fig:identity_projection`, `tbl:client_surfaces`, `tbl:report_blocks` |
+| `03_operations_and_failure_modes.md` | Entry points, capture/replay/explanation, contribution gate, failure table | none | `sec:operations`, `def:capture`, `def:admissible_package`, `fig:capture_state`, `fig:package_gate`, `tbl:failure_modes` |
+| `04_evidence_and_verification.md` | Measured quantities, environment, artifact chain, verification and its limits | all result tokens, `CONFIG_TITLE`, `CONFIG_VERSION`, `CONFIG_FIRST_AUTHOR`, `CONFIG_HASH`, `GENERATION_TIMESTAMP`, runtime tokens | `sec:evidence`, `tbl:graph_metrics`, `tbl:environment`, `fig:artifact_chain` |
+| `05_limitations_and_discussion.md` | Explicit limits and what the pattern does and does not transfer | none | `sec:limitations` |
+| `06_glossary.md` | Fixed terminology | none | `sec:glossary` |
+| `99_references.md` | Bibliography anchor for the pinned renderer | none | `sec:references` |
+| `config.yaml` | Paper metadata + the `variables:` reference map | — | — |
+| `config.yaml.example` | Copyable example configuration | — | — |
+| `preamble.md` | LaTeX preamble block for the PDF route | — | — |
+| `references.bib` | Bibliography | — | — |
+| `figure_registry.json` | Registry consumed by the template's HTML accessibility check; empty because every figure is authored Mermaid | — | — |
+| `SYNTAX.md` | Label and token registry | — | — |
+| `README.md` | Human quick reference | — | — |
+| `AGENTS.md` | This file | — | — |
 
-## {{TOKEN}} Protocol
+## `{{TOKEN}}` protocol
 
-Numeric values that come from analysis outputs **must** use `{{TOKEN}}` syntax (uppercase; see the table in [`SYNTAX.md`](SYNTAX.md)). Hardcoding a number that changes when the pipeline re-runs is the primary cause of inaccurate manuscripts — and here it is also a policy violation: pipeline mode fails on a missing report, and draft mode renders `N/A` sentinels instead of invented values.
+Numeric values from analysis outputs **must** use `{{TOKEN}}` syntax (uppercase; registry in [`SYNTAX.md`](SYNTAX.md)). Hardcoding a value that changes when the pipeline re-runs is the primary cause of inaccurate manuscripts and a policy violation here: strict hydration fails on a missing report, and draft mode renders `N/A` sentinels instead of invented values.
 
-**The token pipeline**:
-1. `scripts/10_research_workflow.py` runs pull → export → analyze → visualize and writes `output/data/graph_report.json`
-2. `scripts/z_generate_manuscript_variables.py` calls `src/daf_okn/core/manuscript_variables.py::generate_variables()` (reads `docs/manuscript/config.yaml` + the graph report; pipeline mode requires the report, `--allow-draft` substitutes `N/A` sentinels)
-3. The script writes the full `{TOKEN: value}` mapping to `output/data/manuscript_variables.json`
-4. `write_resolved_manuscript()` writes copies of the chapters with every `{{TOKEN}}` substituted to `output/manuscript/` (a token missing from the map stays visible and is reported; documentation files are not copied). Render those copies following the [rendering guide](../rendering_pipeline.md)
+The pipeline:
 
-**Adding a new token**:
-1. Emit it from `generate_variables()` in `src/daf_okn/core/manuscript_variables.py`
-2. Add it to the `variables:` reference map in `config.yaml` (and mirror in `SYNTAX.md`)
-3. Reference it in a manuscript file as `{{MY_TOKEN}}` — the regression test `tests/core/test_manuscript_variables.py::test_all_manuscript_tokens_are_generated` fails CI if the generator does not produce a token the prose uses
+1. `scripts/10_research_workflow.py` runs pull → export → analyze → visualize and writes `output/data/graph_report.json`.
+2. `scripts/z_generate_manuscript_variables.py` calls `src/daf_okn/core/manuscript_variables.py::generate_variables()` (reads `docs/manuscript/config.yaml` + the report; strict mode requires the report, `--allow-draft` substitutes `N/A`).
+3. The script writes `output/data/manuscript_variables.json`.
+4. `write_resolved_manuscript()` writes copies of the `NN_*.md` chapters with every token substituted to `output/manuscript/` (a token missing from the map stays visible and is reported; documentation files are not copied). Render those copies per [`../rendering_pipeline.md`](../rendering_pipeline.md).
 
-**Detecting unresolved tokens** (in the output of your own substitution step):
+Adding a token: emit it from `generate_variables()`, add it to the `variables:` map in `config.yaml` and to `SYNTAX.md`, then use it. `tests/core/test_manuscript_variables.py::test_all_manuscript_tokens_are_generated` fails CI on a token the generator does not produce.
+
+Detect unresolved tokens in a rendered tree:
+
 ```bash
-# Replace <rendered-dir> with wherever your toolchain writes substituted Markdown
-grep -r "{{" <rendered-dir>/ 2>/dev/null \
+grep -r "{{" output/manuscript/ 2>/dev/null \
   && echo "UNRESOLVED TOKENS — re-run z_generate_manuscript_variables.py" \
   || echo "All tokens resolved"
 ```
 
-## Figure Protocol
+## Construct protocol
 
-Both figures are referenced via Pandoc-crossref `[@fig:label]`, never hardcoded numbers or raw `\ref{}`:
+- Formalisms: `::: {.definition #def:label title="..."}` … `:::`, `{.proposition}`; reference with `[@def:label]` / `[@prop:label]`. Never type a number.
+- Equations: standalone `$$` block with `{#eq:label}` on the closing line; reference with `[@eq:label]`.
+- Figures: `::: {#fig:label}` Div containing a `mermaid` fence, an `<!-- alt: ... -->` comment, and a one-line italic caption; reference with `[@fig:label]`. Mermaid figures are authored, not generated, so they render in every enabled edition without an image file.
+- Tables: pipe table, caption `: Caption. {#tbl:label}` on the line directly below; reference with `[@tbl:label]`.
+- Sections: one H1 per file with `{#sec:...}`; `--number-sections` does the numbering.
+- Every label must stay unique and referenced in prose. Adding or moving a block means updating [`SYNTAX.md`](SYNTAX.md) and this inventory.
 
-| Label | PNG Filename | Generator in `src/daf_okn/figures/` (orchestrated via `scripts/10_research_workflow.py`) |
-|---|---|---|
-| `{#fig:registry_catalog}` | `output/figures/registry_catalog.png` | `plot_graph_catalog()` |
-| `{#fig:cognitive_network}` | `output/figures/cognitive_network.png` | `plot_network()` |
+## Figures from the pipeline
 
-**To add a new figure**:
-1. Add a generator function to `src/daf_okn/figures/` and wire it through the workflow's `visualize` stage (`scripts/10_research_workflow.py`) so the workflow produces the PNG.
-2. Add a Pandoc image line (alt text, relative path under `../../output/figures/`, `{#fig:…}` anchor) in the appropriate chapter, following `03_results.md`.
-3. Reference in prose: `[@fig:new_label]` (parenthetical) or `@fig:new_label` (narrative).
-4. Update the registry tables in [`SYNTAX.md`](SYNTAX.md) and this file.
+`src/daf_okn/figures/network_figure.py` still writes `output/figures/registry_catalog.png` and `output/figures/cognitive_network.png` during the `visualize` stage. This edition does not embed them. If a future edition does, add an image figure with a stable `{#fig:...}` label, register it in `figure_registry.json` with explicit `alt_text`, and keep the caption self-contained; the HTML renderer fails on a mismatched registry record.
 
-## Section Modification Protocol
+## Section modification protocol
 
-Follow these steps in order whenever analysis behavior changes:
+1. Update the code and tests in `src/daf_okn/` and `tests/` first.
+2. Regenerate analysis outputs: `uv run --locked --with scipy==1.17.1 python scripts/10_research_workflow.py --cognitive-repo <vault>` (stage 1 needs network; stage 2 needs the vault root; `--graph <file>` analyzes any `GraphDocument` JSON without stage 2).
+3. Regenerate variables: `uv run python scripts/z_generate_manuscript_variables.py` (or `--allow-draft`).
+4. Verify token coverage: `uv run pytest tests/core/test_manuscript_variables.py -q`.
+5. Render the resolved chapters in `output/manuscript/` with the pinned template.
+6. Check that every label resolves and no literal `{{TOKEN}}` remains.
 
-1. **Update the code and its tests first** — modules in `src/daf_okn/`, suites under `tests/`.
-2. **Regenerate analysis outputs**:
-   ```bash
-   python scripts/10_research_workflow.py --cognitive-repo <path-to-cognitive-vault>
-   ```
-   (Stage 1 needs OKN network access; stage 2 needs the `cognitive` vault root. `--graph <file>` analyzes any `GraphDocument` JSON without stage 2.)
-3. **Generate manuscript variables**:
-   ```bash
-   python scripts/z_generate_manuscript_variables.py            # pipeline mode (report required)
-   python scripts/z_generate_manuscript_variables.py --allow-draft  # draft sentinels only
-   ```
-4. **Verify token coverage** with the cross-reference test:
-   ```bash
-   uv run pytest tests/core/test_manuscript_variables.py -q
-   ```
-5. **Render** the resolved chapters in `output/manuscript/` with the [pinned template](../rendering_pipeline.md).
-6. **Verify figures and tables** appear in the rendered output and no literal `{{TOKEN}}` text remains.
+## RASP conventions
 
-> **Mermaid note.** If a chapter embeds a ```mermaid``` block, rendering it as an image needs a Mermaid-aware step in your own toolchain.
-
-## RASP Conventions
-
-1. Avoid boilerplate closers such as "In summary" / "In conclusion" at the end of sections unless the section genuinely needs them.
-2. Figures and numbers in `03_results.md` must match what the workflow wrote (paths under `output/figures/`, the `graph_report.json` schema).
-3. **Zero fabrication**: never write a result number in prose; use tokens. Where the OKN docs are silent, say so (see [`../okn/api-notes.md`](../okn/api-notes.md)) rather than filling the gap.
-4. When referencing code, prefer concrete paths: `src/daf_okn/core/registry.py`, `scripts/10_research_workflow.py`.
+1. No boilerplate closers such as "In summary" unless the section genuinely needs one.
+2. Result numbers in `04_evidence_and_verification.md` must match the report schema in `src/daf_okn/analysis/pipeline.py`.
+3. Zero fabrication: never write a result number in prose; use tokens. Where the OKN docs are silent, say so (see [`../okn/api-notes.md`](../okn/api-notes.md)) instead of filling the gap.
+4. Reference concrete paths: `src/daf_okn/core/registry.py`, `scripts/10_research_workflow.py`.
+5. Keep every claim scoped to what the code, tests or observed artifacts establish; label design choices as design choices.
 
 ## See also
 
-- [`README.md`](README.md) — Quick orientation
-- [`SYNTAX.md`](SYNTAX.md) — Pandoc syntax, equation/figure registries, token table
-- [`../rendering_pipeline.md`](../rendering_pipeline.md) — Manuscript variables and rendering notes
-- [`../syntax_guide.md`](../syntax_guide.md) — Complete `{{TOKEN}}` protocol
-- [`../../src/daf_okn/core/manuscript_variables.py`](../../src/daf_okn/core/manuscript_variables.py) — Variable computation logic (`generate_variables()`)
-- [`../../scripts/z_generate_manuscript_variables.py`](../../scripts/z_generate_manuscript_variables.py) — Thin orchestrator for the variable map
+- [`README.md`](README.md) — quick orientation
+- [`SYNTAX.md`](SYNTAX.md) — label and token registries
+- [`../rendering_pipeline.md`](../rendering_pipeline.md) — hydration and pinned render
+- [`../syntax_guide.md`](../syntax_guide.md) — complete token protocol
+- [`../../src/daf_okn/core/manuscript_variables.py`](../../src/daf_okn/core/manuscript_variables.py) — variable computation
+- [`../../scripts/z_generate_manuscript_variables.py`](../../scripts/z_generate_manuscript_variables.py) — thin orchestrator
