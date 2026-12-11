@@ -55,7 +55,7 @@ flowchart LR
 ```
 <!-- alt: The registry snapshot and the exported graph feed the analysis report, which feeds the manuscript variable map and the resolved chapters that render to PDF and HTML; the graph also feeds a package whose hashes are recorded separately. -->
 
-*Custody chain from registry capture to rendered edition, with packaging and its hashed receipt on a separate branch*
+*Custody chain from registry capture to rendered edition, with packaging and its hashed receipt on a separate branch.*
 
 :::
 
