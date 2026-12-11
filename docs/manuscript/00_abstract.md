@@ -4,6 +4,6 @@
 
 The design target is agreement between artifacts rather than any single stage: [@sec:scope] states the definitions and threat model, [@sec:architecture] the contracts, [@sec:operations] the refusal behavior, and [@sec:evidence] the evidence for each claim.
 
-Every quantitative statement here is a generated variable. The analysis report records {{NODE_COUNT}} projected nodes and {{EDGE_COUNT}} directed edges at density {{DENSITY_PCT}}%, {{WEAKLY_CONNECTED_COMPONENTS}} weakly and {{STRONGLY_CONNECTED_COMPONENTS}} strongly connected components, mean degree {{MEAN_DEGREE}}, {{TRIANGLE_COUNT}} triangles, and top central node `{{TOP_NODE_LABEL}}` with betweenness {{TOP_NODE_CENTRALITY}}. These are placeholders in a draft render; values exist only after `output/data/graph_report.json` is written.
+Every quantitative statement here is a generated variable. The analysis report records {{NODE_COUNT}} projected nodes and {{EDGE_COUNT}} directed edges at density {{DENSITY_PCT}}%, {{WEAKLY_CONNECTED_COMPONENTS}} weakly and {{STRONGLY_CONNECTED_COMPONENTS}} strongly connected components, mean degree {{MEAN_DEGREE}}, {{TRIANGLE_COUNT}} triangles, and top central node `{{TOP_NODE_LABEL}}` with betweenness {{TOP_NODE_CENTRALITY}}. These values are hydrated from `output/data/graph_report.json`; without that report, the renderer substitutes explicit N/A sentinels.
 
 **Keywords:** {{CONFIG_KEYWORDS}}
