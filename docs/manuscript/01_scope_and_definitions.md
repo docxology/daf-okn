@@ -40,7 +40,7 @@ The simple projection $P(G)$ is the directed graph on the node identifiers with 
 A structural problem is one of: an empty node identifier, a node identifier registered more than once, an edge endpoint absent from the node set, or a self-loop (an edge whose source equals its target). A document is *valid* when it has no structural problem. Validity is a property of records, not of measurements: a projection can be built from an invalid document, which is why validation runs separately from measurement.
 :::
 
-::: {.proposition #prop:record_partition}
+::: {.proposition #prop:record_partition title="Record partition"}
 Let $m = |E|$ be the record count, $s = |S(G)|$ the number of distinct statements, and $p = |E(P(G))|$ the number of projected directed edges. Then
 
 $$
