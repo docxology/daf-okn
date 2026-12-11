@@ -71,7 +71,9 @@ omit = ["tests/*", "*/__init__.py", "*/test_*.py"]
 fail_under = 90
 ```
 
-Authoritative gate (measures all of `src/`, including orchestration modules):
+The full gate is `bash scripts/gate.sh` (`ruff check .`, `mypy -p daf_okn`,
+then pytest with the coverage floor). The coverage check alone — it measures all
+of `src/`, including orchestration modules — is:
 
 ```bash
 uv run pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=90
@@ -101,7 +103,11 @@ Orchestration modules (`analysis/`, `dashboard/`, `figures/`, `core/manuscript_v
 
 ## Running the Gate
 
-A green exit code is **not** proof the suite ran. Confirm **N collected > 0 AND coverage ≥ 90%**.
+The gate is `bash scripts/gate.sh`: `ruff check .`, `mypy -p daf_okn`, then the
+test suite with the coverage floor. A green exit code is **not** proof the suite
+ran. Confirm **N collected > 0 AND coverage ≥ 90%**.
+
+The test and coverage check alone is:
 
 ```bash
 uv run pytest tests/ --cov=src --cov-fail-under=90 -q

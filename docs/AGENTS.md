@@ -34,7 +34,7 @@ Technical guide for `docs/` — the operational rulebook for AI agents and devel
 
 **Zero-mock enforcement**: No `unittest.mock`, `MagicMock`, `@patch`, or `create_autospec` anywhere in `tests/`. HTTP boundaries use the hand-written `StubSession` injected into `OKNRegistry` (`tests/core/test_registry.py`); the real client code runs end to end. The enforcement exists because mock tests can pass even when the actual logic is wrong — they test call signatures, not structural correctness.
 
-**Show-not-tell**: Manuscript references must use explicit file paths and function names, not vague descriptions. A reader of `02_methodology.md` should be able to open `src/daf_okn/analysis/graph_metrics.py` and find the exact function being discussed within 10 seconds. Vague descriptions like "the test suite validates accuracy" cannot be verified or linked.
+**Show-not-tell**: Manuscript references must use explicit file paths and function names, not vague descriptions. A reader of `02_architecture_and_contract.md` should be able to open `src/daf_okn/analysis/graph_metrics.py` and find the exact function being discussed within 10 seconds. Vague descriptions like "the test suite validates accuracy" cannot be verified or linked.
 
 ## Reading Order
 
@@ -49,9 +49,12 @@ This sequence is intentional. Each document provides context that the next docum
 
 ## Verification Commands
 
-These commands verify the most critical constraints. Run both before submitting any change:
+These commands verify the most critical constraints. Run them before submitting any change:
 
 ```bash
+# Full gate: ruff, mypy, pytest, and the 90% branch-coverage floor
+bash scripts/gate.sh
+
 # Test suite passes + coverage ≥90%
 uv run pytest tests/ \
     --cov=src \

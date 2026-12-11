@@ -94,20 +94,20 @@ Bulk download, SPARQL auth/rate limits, and the WOBD API are [NOT DOCUMENTED].
 
 ### How do I add a new figure?
 
-1. Add a generator function to `src/daf_okn/figures/network_figure.py`
-   (`plot_network`, `network_figure_bytes`, `plot_graph_catalog`) and wire it
-   through `scripts/10_research_workflow.py` or a sibling script that writes a
-   PNG to `output/figures/` with a fixed filename (e.g.
-   `cognitive_network.png`).
-2. In the manuscript results section, add a Pandoc image line:
-   ```markdown
-   ![Caption text.](../output/figures/cognitive_network.png){#fig:new_label}
-   ```
-3. Reference it in prose using Pandoc-crossref:
-   `See [@fig:new_label] for the result.`
-4. Update [`syntax_guide.md`](syntax_guide.md) with the new figure label
-   and generator.
-5. Re-run the workflow (analysis, variables) and re-render.
+The manuscript's figures are authored Mermaid diagrams in labeled Divs, so a
+figure is a prose edit rather than a pipeline artifact:
+
+1. Add the `::: {#fig:new_label}` Div with a `mermaid` fence, an
+   `<!-- alt: ... -->` line, and a one-line italic caption in the relevant
+   chapter. [`manuscript/SYNTAX.md`](manuscript/SYNTAX.md#figures) has the
+   template.
+2. Reference it in prose with `See [@fig:new_label].`
+3. Register the label in [`manuscript/SYNTAX.md`](manuscript/SYNTAX.md) and
+   [`manuscript/AGENTS.md`](manuscript/AGENTS.md), then re-render.
+
+To embed a generated PNG instead, add the image figure plus a
+`docs/manuscript/figure_registry.json` record with explicit `alt_text`;
+[`syntax_guide.md`](syntax_guide.md) covers that route.
 
 ### What are `{{VARIABLE}}` tokens and why use them?
 
