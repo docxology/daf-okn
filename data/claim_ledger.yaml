@@ -11,11 +11,11 @@ claims:
     source: docs/okn/api-notes.md (kgs.yaml graph entries; verified 2026-09-25)
     source_tier: registry_documentation
     freshness: active
-    artifact_path: output/data/registry_snapshot.yaml
+    artifact_path: docs/okn/api-notes.md
   - claim_id: figure-export-dpi
     kind: number
     value: 150
     source: src/daf_okn/figures/network_figure.py plotting defaults (savefig dpi)
     source_tier: project_source
     freshness: active
-    artifact_path: output/figures/cognitive_network.png
+    artifact_path: src/daf_okn/figures/network_figure.py
