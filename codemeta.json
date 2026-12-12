@@ -14,7 +14,7 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/daf-okn",
-  "dateModified": "2026-10-12",
+  "dateModified": "2026-12-12",
   "description": "Pull, analyze, visualize, and contribute to the Open Knowledge Network (okn.us).",
   "identifier": "https://github.com/docxology/daf-okn",
   "keywords": [
@@ -27,5 +27,5 @@
   ],
   "license": "https://spdx.org/licenses/MIT",
   "name": "DAF-OKN: Open Knowledge Network Pull, Analyze, Visualize, Contribute",
-  "version": "0.2.0"
+  "version": "2026.12.12"
 }
