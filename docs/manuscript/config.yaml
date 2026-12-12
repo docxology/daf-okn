@@ -7,8 +7,8 @@
 paper:
   title: "DAF-OKN: Open Knowledge Network Pull, Analyze, Visualize, Contribute"
   subtitle: "Registry pull, graph analysis, visualization, and contribution workflows for okn.us"
-  version: "0.2.0"
-  date: "2026-06-26"
+  version: "2026.12.12"
+  date: "2026-12-12"
 
 authors:
   - name: "Daniel Ari Friedman"

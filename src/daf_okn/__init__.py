@@ -15,7 +15,7 @@ from .core.invariants import (
     validate_graph,
 )
 
-__version__ = "0.2.0"
+__version__ = "2026.12.12"
 
 __all__ = [
     "EdgeRecord",

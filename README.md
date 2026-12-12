@@ -15,7 +15,7 @@ Pull, analyze, visualize and contribute to the [Open Knowledge Network](https://
 Its flagship use is exporting the Active Inference Institute's
 [`cognitive`](https://github.com/ActiveInferenceInstitute/cognitive) knowledge base.
 
-**Status:** version 0.2.0, the first public release. The offline parts (export, analyze,
+**Status:** version 2026.12.12. The offline parts (export, analyze,
 visualize, package) are covered by tests; the registry client is tested against stubbed HTTP
 sessions. `package` writes files and the contribution checklist. The separate
 `lakefs-cognitive` command verifies or stages the canonical RDF for the accepted
@@ -232,7 +232,7 @@ If you use daf-okn, please cite it using [`CITATION.cff`](CITATION.cff) (GitHub'
 repository" button reads it):
 
 > Friedman, D. A. (2026). *DAF-OKN: Open Knowledge Network Pull, Analyze, Visualize, Contribute*
-> (Version 0.2.0) [Computer software]. https://github.com/docxology/daf-okn
+> (Version 2026.12.12) [Computer software]. https://github.com/docxology/daf-okn
 
 No DOI has been minted yet.
 

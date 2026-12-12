@@ -7,7 +7,7 @@ build = ["setuptools>=61.0"]
 
 [project]
 name = "daf-okn"
-version = "0.2.0"
+version = "2026.12.12"
 license = {text = "MIT"}
 description = "Pull, analyze, visualize, and contribute to the Open Knowledge Network (okn.us)"
 readme = "README.md"

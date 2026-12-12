@@ -319,7 +319,7 @@ wheels = [
 
 [[package]]
 name = "daf-okn"
-version = "0.2.0"
+version = "2026.12.12"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },
