@@ -9,16 +9,16 @@ writes resolved chapters under `output/manuscript/`. Follow the
 [pinned rendering guide](../rendering_pipeline.md) to build and validate the
 PDF and HTML.
 
-## Manuscript structure
+## Sections
 
-- `00_abstract.md`: claim, section map, hydrated result sentence.
-- `01_scope_and_definitions.md`: OKN context, engineering problem, threat model, definitions and propositions.
-- `02_architecture_and_contract.md`: layers, registry client, term-preserving import, report contract, hydration.
-- `03_operations_and_failure_modes.md`: entry points, capture/replay/explanation, contribution gate, failure table.
-- `04_evidence_and_verification.md`: measured quantities, runtime provenance, artifact chain, checks and their limits.
-- `05_limitations_and_discussion.md`: explicit limits; what the contract pattern does and does not transfer.
-- `06_glossary.md`: fixed terminology.
-- `99_references.md`: citation list generated from [`references.bib`](references.bib).
+- [`00_abstract.md`](00_abstract.md): claim, section map, hydrated result sentence.
+- [`01_scope_and_definitions.md`](01_scope_and_definitions.md): OKN context, engineering problem, threat model, definitions and propositions.
+- [`02_architecture_and_contract.md`](02_architecture_and_contract.md): layers, registry client, term-preserving import, report contract, hydration.
+- [`03_operations_and_failure_modes.md`](03_operations_and_failure_modes.md): entry points, capture/replay/explanation, contribution gate, failure table.
+- [`04_evidence_and_verification.md`](04_evidence_and_verification.md): measured quantities, runtime provenance, artifact chain, checks and their limits.
+- [`05_limitations_and_discussion.md`](05_limitations_and_discussion.md): explicit limits; what the contract pattern does and does not transfer.
+- [`06_glossary.md`](06_glossary.md): fixed terminology.
+- [`99_references.md`](99_references.md): citation list generated from [`references.bib`](references.bib).
 
 Every figure is an authored Mermaid diagram inside a labeled Div with an
 authored alternative; no figure image is required to render the report.
@@ -46,6 +46,37 @@ manuscript. The numbered chapters carry 29 `{{…}}` variables that
 raw chapters leaves those variables literal. `filters/mermaid.lua` and
 `filters/formalism.lua` are vendored for the pinned template path. Use the
 template build path below.
+
+## Render
+
+The numbered chapters must be hydrated from the analysis report before they are
+rendered; running Pandoc on the raw chapters leaves their `{{…}}` variables
+literal. From the `daf-okn` checkout, resolve them with the strict workflow:
+
+```bash
+uv run python scripts/z_generate_manuscript_variables.py
+```
+
+Then render and validate from the pinned Template checkout described in
+[the rendering guide](../rendering_pipeline.md), with `daf_okn_root` set to the
+absolute path of this checkout:
+
+```bash
+git clone https://github.com/docxology/template.git
+cd template
+git checkout --detach 8b2af45ba858e8419e1d9452610c261344ee8e6c
+export UV_PYTHON=3.14.10
+uv sync --locked --no-dev
+mkdir -p projects/working
+ln -s "$daf_okn_root" projects/working/daf-okn
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/daf-okn --skip-manuscript-hydration
+(cd "$daf_okn_root" && uv run python docs/manuscript/scripts/build_figure_registry.py)
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/daf-okn --skip-manuscript-hydration
+uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/daf-okn
+```
+
+The Stage 03 passes read the resolved chapters under `output/manuscript/`; the
+registry step between them records the rendered Mermaid PNGs.
 
 ## Template build pin
 
