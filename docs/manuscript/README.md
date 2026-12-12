@@ -37,6 +37,15 @@ rule.
 - [`../syntax_guide.md`](../syntax_guide.md) — complete token protocol.
 - [`../../AGENTS.md`](../../AGENTS.md) — project agent rules.
 
+## Canonical fallback
+
+A uniform `pandoc … [0-9][0-9]_*.md` fallback is not available for this
+manuscript. The numbered chapters carry 29 `{{…}}` variables that
+`scripts/z_generate_manuscript_variables.py` resolves from `config.yaml` and
+`output/data/graph_report.json` into `output/manuscript/`; running Pandoc on the
+raw chapters leaves those variables literal. `filters/mermaid.lua` and
+`filters/formalism.lua` are vendored for the pinned template path. Use the
+template build path below.
 
 ## Template build pin
 
