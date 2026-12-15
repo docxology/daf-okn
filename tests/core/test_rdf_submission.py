@@ -12,7 +12,9 @@ from daf_okn.core import rdf_submission as submission
 from daf_okn.core.rdf import SCHEMA
 
 
-@pytest.mark.parametrize("payload", [b"", b"x" * (2 * 1024 * 1024 + 9)])
+@pytest.mark.parametrize(
+    "payload", [b"", b"x" * (2 * 1024 * 1024 + 9)], ids=["empty", "multi-chunk"]
+)
 def test_streaming_file_hash_matches_independent_sha256(tmp_path, payload):
     path = tmp_path / "payload.bin"
     path.write_bytes(payload)
