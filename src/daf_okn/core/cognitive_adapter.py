@@ -740,6 +740,32 @@ def _redirect_target(frontmatter: dict[str, Any]) -> str:
     return text
 
 
+def _resolve_redirect_chains(
+    redirect_map: dict[str, str],
+) -> tuple[dict[str, str], list[str]]:
+    """Resolve redirect targets transitively and report cyclic sources.
+
+    Returns the mapping from source node ids to their final non-redirect
+    target, plus the sources whose chains enter a cycle. Cyclic redirects are
+    left in the graph rather than removed, keeping edges intact and avoiding
+    dangling endpoints.
+    """
+    resolved: dict[str, str] = {}
+    cyclic: list[str] = []
+    for source in redirect_map:
+        seen: set[str] = set()
+        current = source
+        while current in redirect_map:
+            if current in seen:
+                cyclic.append(source)
+                break
+            seen.add(current)
+            current = redirect_map[current]
+        else:
+            resolved[source] = current
+    return resolved, cyclic
+
+
 def _coerce_attribute_value(value: Any) -> Any:
     """Coerce frontmatter scalars (YAML dates) to JSON-serialisable values."""
     if isinstance(value, (datetime, date)):
@@ -896,11 +922,16 @@ def build_cognitive_graph(
 
     removed: set[str] = set()
     if collapse_redirects and redirect_map:
-        removed = set(redirect_map)
+        resolved_map, cyclic_sources = _resolve_redirect_chains(redirect_map)
+        for source in cyclic_sources:
+            unresolved.append(
+                {"source": source, "target": redirect_map[source], "origin": "redirect"}
+            )
+        removed = set(resolved_map)
         rewritten: list[EdgeRecord] = []
         for edge in edges:
-            source = redirect_map.get(edge.source, edge.source)
-            target = redirect_map.get(edge.target, edge.target)
+            source = resolved_map.get(edge.source, edge.source)
+            target = resolved_map.get(edge.target, edge.target)
             if source == target and (edge.source in removed or edge.target in removed):
                 continue
             rewritten.append(

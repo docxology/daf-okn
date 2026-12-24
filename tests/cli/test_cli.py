@@ -255,6 +255,37 @@ def test_analyze_missing_graph_is_a_reported_error(tmp_path: Path, capsys) -> No
     assert "error:" in capsys.readouterr().err
 
 
+def test_analyze_no_centrality_skips_betweenness(tmp_path: Path) -> None:
+    out_dir = tmp_path / "analysis"
+    assert (
+        main(
+            [
+                "analyze",
+                "--graph",
+                str(_graph_file(tmp_path)),
+                "--out-dir",
+                str(out_dir),
+                "--no-centrality",
+            ]
+        )
+        == 0
+    )
+    report = json.loads((out_dir / "graph_report.json").read_text(encoding="utf-8"))
+    metrics = report["metrics"]
+    assert "betweenness_centrality" not in metrics
+    assert "degree_centrality" not in metrics
+    assert metrics["top_central_nodes"]
+
+
+def test_analyze_help_documents_no_centrality(capsys) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        main(["analyze", "--help"])
+    assert exit_info.value.code == 0
+    help_text = capsys.readouterr().out
+    assert "--no-centrality" in help_text
+    assert "default: compute centralities" in help_text
+
+
 # ------------------------------------------------------------------------ visualize
 def test_visualize_writes_figure_and_dashboard(tmp_path: Path) -> None:
     figure, dashboard = tmp_path / "f" / "net.png", tmp_path / "w" / "dash.html"

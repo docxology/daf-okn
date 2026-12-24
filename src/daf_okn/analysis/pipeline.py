@@ -23,7 +23,9 @@ __all__ = ["REPORT_FILENAME", "run_analysis"]
 REPORT_FILENAME = "graph_report.json"
 
 
-def run_analysis(graph: GraphDocument, out_dir: str | Path) -> dict[str, Any]:
+def run_analysis(
+    graph: GraphDocument, out_dir: str | Path, *, centralities: bool = True
+) -> dict[str, Any]:
     """Compute metrics for ``graph`` and write a JSON report into ``out_dir``.
 
     The report contains the graph name, :func:`~daf_okn.core.invariants.
@@ -37,6 +39,9 @@ def run_analysis(graph: GraphDocument, out_dir: str | Path) -> dict[str, Any]:
         graph: The graph document to analyze.
         out_dir: Directory the ``graph_report.json`` report is written to
             (created if missing).
+        centralities: When True (default), compute degree and betweenness
+            centralities; when False, skip the expensive betweenness pass and
+            rank ``top_central_nodes`` by degree centrality.
 
     Returns:
         The written report dict, including a ``report_path`` key.
@@ -45,7 +50,7 @@ def run_analysis(graph: GraphDocument, out_dir: str | Path) -> dict[str, Any]:
         "graph_name": graph.name,
         "stats": graph_stats(graph),
         "problems": validate_graph(graph),
-        "metrics": compute_metrics(graph),
+        "metrics": compute_metrics(graph, centralities=centralities),
     }
     out_path = Path(out_dir) / REPORT_FILENAME
     report["report_path"] = str(out_path)

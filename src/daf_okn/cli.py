@@ -182,7 +182,9 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     from .analysis.pipeline import run_analysis
     from .core.graph import GraphDocument
 
-    report = run_analysis(GraphDocument.load_json(args.graph), args.out_dir)
+    report = run_analysis(
+        GraphDocument.load_json(args.graph), args.out_dir, centralities=not args.no_centrality
+    )
     metrics = report["metrics"]
     print(f"Wrote {report['report_path']}")
     print(
@@ -302,6 +304,14 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("output/analysis"),
         help="directory for graph_report.json (default: %(default)s)",
+    )
+    analyze.add_argument(
+        "--no-centrality",
+        action="store_true",
+        help=(
+            "skip betweenness centrality for faster large-graph analysis; "
+            "rank top_central_nodes by degree centrality (default: compute centralities)"
+        ),
     )
     analyze.set_defaults(func=_cmd_analyze)
 

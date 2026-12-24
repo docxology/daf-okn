@@ -253,3 +253,10 @@ class TestHelpers:
         report = run_analysis(_metrics_document(), out_dir)
         assert (out_dir / REPORT_FILENAME).is_file()
         assert report["report_path"] == str(out_dir / REPORT_FILENAME)
+
+    def test_centralities_can_be_disabled(self, tmp_path: Path) -> None:
+        report = run_analysis(_metrics_document(), tmp_path, centralities=False)
+        metrics = report["metrics"]
+        assert "betweenness_centrality" not in metrics
+        assert "degree_centrality" not in metrics
+        assert metrics["top_central_nodes"]

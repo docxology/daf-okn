@@ -395,6 +395,42 @@ def test_unresolvable_redirect_recorded_as_unresolved(tmp_path: Path) -> None:
     assert [node.id for node in collapsed.nodes] == ["alias"]
 
 
+def test_collapsed_redirect_chain_resolves_transitively(tmp_path: Path) -> None:
+    """A redirect chain rewrites edges to its final non-redirect target."""
+    vault = tmp_path / "kb"
+    _write(vault / "a.md", "---\ntitle: A\ntype: redirect\nredirect: '[[b]]'\n---\n")
+    _write(vault / "b.md", "---\ntitle: B\ntype: redirect\nredirect: '[[c]]'\n---\n")
+    _write(vault / "c.md", "---\ntitle: C\ntype: concept\n---\n# C\n")
+    _write(vault / "d.md", "# D\n\nLinks [[a]].\n")
+
+    document = build_cognitive_graph(vault)
+
+    assert document.validate() == []
+    assert {"a", "b"}.isdisjoint({node.id for node in document.nodes})
+    assert _edge_tuples(document, origin="wikilink") == [("d", "c", "related")]
+
+
+def test_collapsed_redirect_cycle_stays_valid_and_reports_unresolved(tmp_path: Path) -> None:
+    """Cyclic redirects remain in the graph and are reported without dangling edges."""
+    vault = tmp_path / "kb"
+    _write(vault / "a.md", "---\ntitle: A\ntype: redirect\nredirect: '[[b]]'\n---\n")
+    _write(vault / "b.md", "---\ntitle: B\ntype: redirect\nredirect: '[[a]]'\n---\n")
+    _write(vault / "c.md", "# C\n\nLinks [[a]].\n")
+
+    document = build_cognitive_graph(vault)
+
+    assert document.validate() == []
+    assert {"a", "b"} <= {node.id for node in document.nodes}
+    assert ("c", "a", "related") in _edge_tuples(document, origin="wikilink")
+    cycle_records = [
+        item for item in document.metadata["unresolved_targets"] if item["origin"] == "redirect"
+    ]
+    assert {(item["source"], item["target"]) for item in cycle_records} == {
+        ("a", "b"),
+        ("b", "a"),
+    }
+
+
 def test_duplicate_wikilinks_collapse_to_one_edge(tmp_path: Path) -> None:
     """Repeated identical links in one body collapse to a single edge."""
     vault = tmp_path / "kb"
