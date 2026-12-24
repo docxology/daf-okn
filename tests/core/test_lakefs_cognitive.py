@@ -188,6 +188,7 @@ def config(tmp_path, landing_zone):
 def make_bundle(tmp_path, *, clean):
     root = source_repo(tmp_path)
     if clean:
+        (root / ".git/info").mkdir(parents=True, exist_ok=True)
         (root / ".git/info/exclude").write_text("/output/\n")
         subprocess.run(["git", "-C", str(root), "add", "."], check=True, stdin=subprocess.DEVNULL)
         subprocess.run(

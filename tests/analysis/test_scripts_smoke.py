@@ -183,6 +183,36 @@ def test_provenance_record_packages_graph(tmp_path: Path) -> None:
     assert (out_dir / "package" / "registry" / "docs" / "registry" / "kgs" / "testkg.md").is_file()
 
 
+def test_provenance_record_writes_receipt_when_validation_returns_early(
+    tmp_path: Path,
+) -> None:
+    """09_provenance_record.py still writes a receipt for invalid shortnames."""
+    graph_path = tmp_path / "badkg.json"
+    document = {
+        "name": "badkg",
+        "nodes": [{"id": "n1", "title": "Node One", "node_type": "concept", "attributes": {}}],
+        "edges": [],
+        "metadata": {
+            "entry": {
+                "shortname": "../escape",
+                "title": "Bad KG",
+                "description": "An invalid-shortname fixture.",
+                "homepage": "https://example.org/badkg",
+                "contacts": [{"label": "Alice", "email": "alice@example.org"}],
+            }
+        },
+    }
+    graph_path.write_text(json.dumps(document), encoding="utf-8")
+    out_dir = tmp_path / "provenance"
+    result = _run("09_provenance_record.py", "--graph", str(graph_path), "--out-dir", str(out_dir))
+    assert result.returncode == 1
+    assert "Traceback" not in result.stderr
+    receipt_path = out_dir / "provenance_record.json"
+    assert receipt_path.is_file()
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    assert any("shortname must be" in problem for problem in receipt["problems"])
+
+
 def test_variable_generation_strict_missing_report_fails(tmp_path: Path) -> None:
     """An isolated incomplete input cannot emit a successful research artifact."""
     (tmp_path / "manuscript").mkdir()

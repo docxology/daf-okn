@@ -71,6 +71,7 @@ def _record_provenance(
         "problems": problems,
         "artifact_sha256": artifacts,
     }
+    record_path.parent.mkdir(parents=True, exist_ok=True)
     record_path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return record
 
