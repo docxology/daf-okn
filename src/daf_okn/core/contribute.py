@@ -279,6 +279,29 @@ def _collect_iri_issues(doc: GraphDocument) -> list[str]:
     return problems
 
 
+def _remove_stale_package_outputs(out_dir: Path, keep: set[Path]) -> None:
+    """Remove package-owned files left by an earlier packaging run.
+
+    Only the package's own artifacts are eligible: a
+    ``<shortname>.<supported-format>`` graph directly under ``out_dir`` or a
+    ``<shortname>.md`` registry entry under ``registry/docs/registry/kgs``.
+    Unrelated user files are left untouched.
+    """
+    kept = {path.resolve() for path in keep}
+    kgs_dir = out_dir / "registry" / REGISTRY_KGS_DIR
+    candidates = [path for path in out_dir.iterdir() if path.is_file()]
+    if kgs_dir.is_dir():
+        candidates.extend(path for path in kgs_dir.iterdir() if path.is_file())
+    for path in candidates:
+        if path.resolve() in kept:
+            continue
+        owned = (path.parent == out_dir and path.suffix.lstrip(".") in SUPPORTED_FORMATS) or (
+            path.parent == kgs_dir and path.suffix == ".md"
+        )
+        if owned and _SHORTNAME.fullmatch(path.stem):
+            path.unlink()
+
+
 def validate_package(doc: GraphDocument, out_dir: Path) -> list[str]:
     """Write the contribution package files and return validation problems.
 
@@ -293,6 +316,10 @@ def validate_package(doc: GraphDocument, out_dir: Path) -> list[str]:
     - ``registry/docs/registry/kgs/<shortname>.md`` -- the registry entry, laid out so
       the ``registry/`` directory can be copied onto a clone of ``frink-okn/okn-registry``,
     - ``checklist.md`` -- the contribution steps.
+
+    Reusing ``out_dir`` replaces the previous run's package-owned files: a
+    different ``<shortname>.<fmt>`` graph or registry entry is removed so the
+    directory and any later provenance receipt describe one package only.
 
     Entry inputs come from ``doc.metadata["entry"]`` (``shortname``, ``title``,
     ``description``, ``homepage``, ``funding``, ``license``, ``source``, ``language``,
@@ -379,6 +406,10 @@ def validate_package(doc: GraphDocument, out_dir: Path) -> list[str]:
             entry=entry,
         )
     )
+
+    # WHY: clear only after graph construction succeeds so a failed build does
+    # not destroy the previous package before the new one exists.
+    _remove_stale_package_outputs(out_dir, {graph_file, entry_file, checklist_file})
 
     diagnostic_notice = (
         "## Diagnostic draft\n\nValidation failed. Do not upload or publish.\n\n"

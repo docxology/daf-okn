@@ -183,6 +183,56 @@ def test_provenance_record_packages_graph(tmp_path: Path) -> None:
     assert (out_dir / "package" / "registry" / "docs" / "registry" / "kgs" / "testkg.md").is_file()
 
 
+def test_provenance_record_ignores_artifacts_from_previous_run(tmp_path: Path) -> None:
+    """A reused output directory reports only the most recent package artifacts."""
+    out_dir = tmp_path / "provenance"
+    for shortname in ("firstkg", "secondkg"):
+        graph_path = tmp_path / f"{shortname}.json"
+        document = {
+            "name": shortname,
+            "nodes": [
+                {"id": "n1", "title": "Node One", "node_type": "concept", "attributes": {}},
+            ],
+            "edges": [],
+            "metadata": {
+                "entry": {
+                    "shortname": shortname,
+                    "title": f"{shortname} graph",
+                    "description": "Fixture graph.",
+                    "homepage": f"https://example.org/{shortname}",
+                    "contacts": [{"label": "Alice", "email": "alice@example.org"}],
+                }
+            },
+        }
+        graph_path.write_text(json.dumps(document), encoding="utf-8")
+        result = _run(
+            "09_provenance_record.py", "--graph", str(graph_path), "--out-dir", str(out_dir)
+        )
+        assert result.returncode == 0, result.stderr or result.stdout
+
+    receipt = json.loads((out_dir / "provenance_record.json").read_text(encoding="utf-8"))
+    assert set(receipt["artifact_sha256"]) == {
+        "package/checklist.md",
+        "package/secondkg.nq",
+        "package/registry/docs/registry/kgs/secondkg.md",
+    }
+
+
+def test_pull_registry_list_reads_local_snapshot(tmp_path: Path) -> None:
+    """The documented offline recipe lists a local kgs.yaml without network."""
+    kgs_path = tmp_path / "kgs.yaml"
+    kgs_path.write_text(
+        "kgs:\n"
+        "  - shortname: biohealth\n"
+        "    title: Bio-Health KG\n"
+        "    description: Fixture graph.\n",
+        encoding="utf-8",
+    )
+    result = _run("pull_registry.py", "list", "--kgs-path", str(kgs_path), timeout=60)
+    assert result.returncode == 0, result.stderr or result.stdout
+    assert "biohealth" in result.stdout
+
+
 def test_provenance_record_writes_receipt_when_validation_returns_early(
     tmp_path: Path,
 ) -> None:

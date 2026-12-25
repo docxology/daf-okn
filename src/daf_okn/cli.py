@@ -389,7 +389,14 @@ def build_parser() -> argparse.ArgumentParser:
         "status", help="inspect existing graph/report evidence offline (JSON)"
     )
     status.add_argument("--graph", required=True, type=Path, help="existing graph JSON")
-    status.add_argument("--report", type=Path, help="existing graph_report.json to remeasure")
+    status.add_argument(
+        "--report",
+        type=Path,
+        help=(
+            "existing graph_report.json to remeasure; the report's centrality mode is "
+            "inferred (default full centralities, or degree-ranked with --no-centrality)"
+        ),
+    )
     status.set_defaults(func=_cmd_status)
     health = commands.add_parser(
         "stack-health",

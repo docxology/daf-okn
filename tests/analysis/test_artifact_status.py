@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from daf_okn.analysis import graph_metrics
 from daf_okn.analysis.artifact_status import inspect_artifacts
 from daf_okn.analysis.pipeline import run_analysis
 from daf_okn.cli import main
@@ -76,9 +77,7 @@ def test_non_string_identifiers_cannot_pass(tmp_path, capsys, field, value, with
         name="identifier-probe",
         nodes=[NodeRecord(identifier, "Coercible"), NodeRecord("peer", "Peer")],
         edges=[
-            EdgeRecord("peer", identifier)
-            if field == "target"
-            else EdgeRecord(identifier, "peer")
+            EdgeRecord("peer", identifier) if field == "target" else EdgeRecord(identifier, "peer")
         ],
     )
     graph_path = graph.save_json(tmp_path / "graph.json")
@@ -245,3 +244,61 @@ def test_boolean_cannot_replace_numeric_measurement(artifacts):
     observation = inspect_artifacts(graph, report)
 
     assert observation["status"] == "fail"
+
+
+def test_no_centrality_report_passes_without_betweenness(tmp_path, monkeypatch):
+    """A --no-centrality report is verified by degree without paying for betweenness."""
+    graph = GraphDocument(
+        name="no-centrality-probe",
+        nodes=[NodeRecord("a", "A"), NodeRecord("b", "B"), NodeRecord("c", "C")],
+        edges=[EdgeRecord("a", "b"), EdgeRecord("b", "c")],
+    )
+    graph_path = graph.save_json(tmp_path / "graph.json")
+    report_path = Path(run_analysis(graph, tmp_path, centralities=False)["report_path"])
+
+    def betweenness(*args, **kwargs):
+        raise AssertionError("betweenness centrality must not run")
+
+    monkeypatch.setattr(graph_metrics.nx, "betweenness_centrality", betweenness)
+
+    observation = inspect_artifacts(graph_path, report_path)
+
+    assert observation["status"] == "pass"
+
+
+def test_tampered_no_centrality_ranking_is_refused(tmp_path):
+    """Degree-ranked reports still fail when their ranking is altered."""
+    graph = GraphDocument(
+        name="no-centrality-probe",
+        nodes=[NodeRecord("a", "A"), NodeRecord("b", "B"), NodeRecord("c", "C")],
+        edges=[EdgeRecord("a", "b"), EdgeRecord("b", "c")],
+    )
+    graph_path = graph.save_json(tmp_path / "graph.json")
+    report_path = Path(run_analysis(graph, tmp_path, centralities=False)["report_path"])
+    payload = json.loads(report_path.read_text())
+    payload["metrics"]["top_central_nodes"] = [["a", 1.0]]
+    report_path.write_text(json.dumps(payload))
+
+    observation = inspect_artifacts(graph_path, report_path)
+
+    assert observation["status"] == "fail"
+    assert any("metrics" in problem for problem in observation["report"]["problems"])
+
+
+def test_partial_centrality_maps_are_refused(tmp_path):
+    """One centrality map without its pair cannot masquerade as either report shape."""
+    graph = GraphDocument(
+        name="partial-centrality-probe",
+        nodes=[NodeRecord("a", "A"), NodeRecord("b", "B")],
+        edges=[EdgeRecord("a", "b")],
+    )
+    graph_path = graph.save_json(tmp_path / "graph.json")
+    report_path = Path(run_analysis(graph, tmp_path)["report_path"])
+    payload = json.loads(report_path.read_text())
+    del payload["metrics"]["betweenness_centrality"]
+    report_path.write_text(json.dumps(payload))
+
+    observation = inspect_artifacts(graph_path, report_path)
+
+    assert observation["status"] == "fail"
+    assert any("metrics" in problem for problem in observation["report"]["problems"])

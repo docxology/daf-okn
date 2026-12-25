@@ -69,7 +69,7 @@ variables:
   MEAN_DEGREE: "graph_report.metrics.mean_degree"
   TRIANGLE_COUNT: "graph_report.metrics.triangles"
   TOP_NODE_LABEL: "graph_report.metrics.top_central_nodes[0][0]"
-  TOP_NODE_CENTRALITY: "graph_report.metrics.top_central_nodes[0][1]"
+  TOP_NODE_CENTRALITY: "graph_report.metrics.top_central_nodes[0][1] (betweenness by default; degree with --no-centrality)"
   CONFIG_HASH: "sha256(docs/manuscript/config.yaml), truncated (provenance)"
   GENERATION_TIMESTAMP: "generation time / SOURCE_DATE_EPOCH (provenance)"
   PYTHON_VERSION: "runtime (provenance)"

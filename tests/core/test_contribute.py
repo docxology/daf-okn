@@ -402,9 +402,7 @@ def test_relation_scoping_documentation_matches_builder(tmp_path: Path) -> None:
     for relative in ("AGENTS.md", "src/AGENTS.md", "src/daf_okn/AGENTS.md"):
         text = (REPO_ROOT / relative).read_text(encoding="utf-8")
         line = next(
-            line
-            for line in text.splitlines()
-            if "graph_to_rdf" in line and "relation/" in line
+            line for line in text.splitlines() if "graph_to_rdf" in line and "relation/" in line
         )
         assert "relation/document/" in line, relative
         assert "schema:CreativeWork" in line, relative
@@ -421,9 +419,7 @@ def test_upload_commands_include_lakefs_endpoint_and_develop_branch(tmp_path: Pa
     assert any("develop" in command for command in s5cmd_commands)
 
 
-@pytest.mark.parametrize(
-    ("tool", "scheme"), [("rclone", "lakefs:"), ("s5cmd", "s3://")]
-)
+@pytest.mark.parametrize(("tool", "scheme"), [("rclone", "lakefs:"), ("s5cmd", "s3://")])
 def test_upload_commands_quote_source_and_destination(tool: str, scheme: str) -> None:
     config = upload_commands(
         "demo-repo",
@@ -558,6 +554,23 @@ def test_validate_package_is_deterministic(tmp_path: Path) -> None:
     assert files == sorted(p.relative_to(second) for p in second.rglob("*") if p.is_file())
     for relative in files:
         assert (first / relative).read_bytes() == (second / relative).read_bytes()
+
+
+def test_reusing_out_dir_removes_previous_package_artifacts(tmp_path: Path) -> None:
+    """A second packaging run replaces the graph and registry entry of the first."""
+    assert validate_package(_sample_doc(), tmp_path) == []
+    second = _sample_doc()
+    second.metadata["entry"]["shortname"] = "second-graph"
+    assert validate_package(second, tmp_path) == []
+
+    top_level = sorted(path.name for path in tmp_path.iterdir() if path.is_file())
+    assert top_level == ["checklist.md", "second-graph.nq"]
+    entries = sorted(
+        path.name
+        for path in (tmp_path / "registry" / "docs" / "registry" / "kgs").iterdir()
+        if path.is_file()
+    )
+    assert entries == ["second-graph.md"]
 
 
 def test_validate_package_uses_entry_shortname_for_files_and_iris(tmp_path: Path) -> None:
