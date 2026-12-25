@@ -49,6 +49,22 @@ def test_changelog_documents_the_current_version() -> None:
     assert re.search(rf"^## \[{re.escape(version)}\]", changelog, re.MULTILINE)
 
 
+def test_manuscript_and_architecture_figure_state_the_current_version() -> None:
+    version = _pyproject()["project"]["version"]
+    abstract = (ROOT / "docs" / "manuscript" / "00_abstract.md").read_text(encoding="utf-8")
+    scope = (ROOT / "docs" / "manuscript" / "01_scope_and_definitions.md").read_text(
+        encoding="utf-8"
+    )
+    figure = (ROOT / "docs" / "assets" / "architecture-overview.svg").read_text(encoding="utf-8")
+
+    assert "{{CONFIG_VERSION}}" in abstract
+    assert "{{CONFIG_VERSION}}" in scope
+    assert "0.2.0" not in abstract
+    assert "0.2.0" not in scope
+    assert f"daf-okn v{version}" in figure
+    assert "daf-okn v0.2.0" not in figure
+
+
 def test_license_metadata_agrees() -> None:
     assert _pyproject()["project"]["license"]["text"] == "MIT"
     assert (ROOT / "LICENSE").read_text(encoding="utf-8").startswith("MIT License")
@@ -76,7 +92,7 @@ def test_shipped_files_contain_no_machine_specific_or_third_party_private_detail
             continue
         try:
             text = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
+        except UnicodeDecodeError, OSError:
             continue
         hits.extend(f"{path.relative_to(ROOT)}: {token}" for token in forbidden if token in text)
     assert hits == []

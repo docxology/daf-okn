@@ -12,6 +12,9 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- `daf-okn analyze --no-centrality`: skip the betweenness pass on large graphs and rank
+  `top_central_nodes` by degree centrality. `daf-okn status --report` infers the mode from
+  the report shape and verifies it without recomputing betweenness.
 - `daf-okn stack-health --roster FILE [--member NAME] [--checkout DIR]` and
   `daf_okn.core.stack_roster`: an offline, read-only consumer of the
   `daf-stack-doctor roster` JSON. It validates the roster shape and compares the
@@ -22,6 +25,24 @@ All notable changes to this project are recorded here. The format follows
   members, path/branch/file/gate/board/Sidecar negative controls, this checkout
   against the requirements the daf-stack manifest declares) and CLI coverage for
   the new subcommand.
+
+### Changed
+
+- Manuscript version and architecture figure now follow the package version, and the
+  manuscript commit pin identifies the implementation described.
+
+### Fixed
+
+- Redirect chains in `cognitive_adapter` resolve transitively; cyclic redirects are
+  reported instead of leaving dangling endpoints.
+- `scripts/09_provenance_record.py` creates its output directory before writing a
+  receipt, including early validation failures.
+- Reusing `daf-okn package --out-dir` removes stale package-owned graph and registry
+  files, so the provenance receipt hashes only the latest package.
+- `tests/core/test_lakefs_cognitive.py` creates `.git/info` before writing
+  `.git/info/exclude`, so the suite runs on current Git.
+- The troubleshooting offline-registry recipe now includes the required `list`
+  subcommand.
 
 ## [0.2.0] - 2026-10-12
 

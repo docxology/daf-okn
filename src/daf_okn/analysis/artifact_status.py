@@ -16,6 +16,20 @@ from .graph_metrics import compute_metrics
 __all__ = ["ArtifactObservation", "ArtifactStatus", "inspect_artifacts"]
 
 
+def _report_uses_centralities(metrics: object) -> bool:
+    """Infer whether a stored report was produced with full centralities.
+
+    A default report carries both ``degree_centrality`` and
+    ``betweenness_centrality``; a ``--no-centrality`` report omits both and
+    ranks ``top_central_nodes`` by degree. Partial maps are treated as a full
+    report so the exact comparison rejects them instead of blessing a
+    hand-edited shape.
+    """
+    if not isinstance(metrics, dict):
+        return True
+    return "degree_centrality" in metrics or "betweenness_centrality" in metrics
+
+
 class ArtifactObservation(TypedDict):
     """The bytes observed and diagnostics from inspecting a requested file."""
 
@@ -43,7 +57,10 @@ def inspect_artifacts(graph_path: Path, report_path: Path | None = None) -> Arti
     Args:
         graph_path: Existing GraphDocument JSON file; read once for hashing/parsing.
         report_path: Optional existing output of ``run_analysis``. Its graph name,
-            stats, problems and metrics must equal freshly computed values.
+            stats, problems and metrics must equal freshly computed values. The
+            report's centrality mode is inferred from its metrics shape: a
+            default report is re-measured with centralities, while a
+            ``--no-centrality`` report is re-measured by degree only.
 
     Returns:
         A JSON-compatible observation with SHA-256 of the exact bytes read.
@@ -90,9 +107,7 @@ def inspect_artifacts(graph_path: Path, report_path: Path | None = None) -> Arti
                 raise TypeError(f"graph {field} must be a list, got {payload[field]!r}")
             for index, record in enumerate(payload[field]):
                 if not isinstance(record, dict):
-                    raise TypeError(
-                        f"graph {field}[{index}] must be an object, got {record!r}"
-                    )
+                    raise TypeError(f"graph {field}[{index}] must be an object, got {record!r}")
                 for identifier in identifiers:
                     value = record.get(identifier)
                     if not isinstance(value, str):
@@ -111,11 +126,12 @@ def inspect_artifacts(graph_path: Path, report_path: Path | None = None) -> Arti
             raw = report_path.read_bytes()
             report_observation["sha256"] = hashlib.sha256(raw).hexdigest()
             payload = json_object(raw)
+            centralities = _report_uses_centralities(payload.get("metrics"))
             expected = {
                 "graph_name": graph.name,
                 "stats": graph_stats(graph),
                 "problems": [],
-                "metrics": compute_metrics(graph),
+                "metrics": compute_metrics(graph, centralities=centralities),
             }
             # WHY: JSON normalization preserves tuple/list equivalence while
             # distinguishing forged booleans from numeric measurements.

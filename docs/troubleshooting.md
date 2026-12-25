@@ -78,7 +78,9 @@ responses from the OKN endpoints (`apps.okn.us`, `registry.okn.us`).
    ```
 3. Work offline from a prior snapshot:
    ```bash
-   uv run python scripts/pull_registry.py --kgs-path kgs.yaml
+   uv run python scripts/pull_registry.py list --kgs-path kgs.yaml
+   # or save a local snapshot from it:
+   uv run python scripts/pull_registry.py snapshot --kgs-path kgs.yaml --out data/okn/kgs.yaml
    ```
 4. Upstream auth/rate limits are [NOT DOCUMENTED]; if a 403/429 persists,
    retry later rather than assuming a client bug.

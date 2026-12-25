@@ -71,8 +71,8 @@ See the [OKN workflow guides](docs/okn/README.md) and
 | `daf-okn pull snapshot [--kgs-path FILE] [--out FILE]` | Save the registry metadata as YAML (default `data/okn/kgs.yaml`). |
 | `daf-okn pull query --shortname NAME --sparql QUERY [--out FILE]` | Run a SPARQL query against one graph's endpoint and save the JSON result. |
 | `daf-okn export --repo DIR [--out FILE] [--name NAME] [--keep-redirects] [--no-wikilinks]` | Read a vault (or a `cognitive` checkout, using its `knowledge_base/`) into graph JSON. |
-| `daf-okn analyze --graph FILE [--out-dir DIR]` | Write `graph_report.json` with structural metrics; exits 1 if the graph breaks an invariant (dangling edge, duplicate id, ...). |
-| `daf-okn status --graph FILE [--report FILE]` | Read-only JSON observation of graph invariants and optional report consistency; exits 1 for missing, malformed or inconsistent evidence. |
+| `daf-okn analyze --graph FILE [--out-dir DIR] [--no-centrality]` | Write `graph_report.json` with structural metrics; `--no-centrality` skips betweenness and ranks `top_central_nodes` by degree; exits 1 if the graph breaks an invariant (dangling edge, duplicate id, ...). |
+| `daf-okn status --graph FILE [--report FILE]` | Read-only JSON observation of graph invariants and optional report consistency; validates a report in the centrality mode it was produced with (full or `--no-centrality`); exits 1 for missing, malformed or inconsistent evidence. |
 | `daf-okn stack-health --roster FILE [--member NAME] [--checkout DIR]` | Compare this checkout with one `daf-stack-doctor roster` member (offline, read-only): roster path, branch, required files, gate command, board and Sidecar manifest. |
 | `daf-okn visualize --graph FILE [--figure PNG] [--dashboard HTML] [--metrics JSON] [--layout NAME]` | Render the network figure and the HTML dashboard (`--no-figure` / `--no-dashboard` skip one). |
 | `daf-okn package --graph FILE --out-dir DIR [--fmt nq] [--preset NAME] [--entry-*] [--contact ...]` | Write the contribution package; exits 1 and lists problems if the entry is incomplete. |
@@ -109,6 +109,10 @@ never executes the gate.
   never written; the registry asks you to leave them out until RENCI has set up the endpoints;
 - `checklist.md`: the remaining steps (lakeFS credentials, upload, conversion, tag).
   `python -m daf_okn.core.contribute upload-commands --repo NAME --dir DIR` prints upload commands.
+
+Re-running `package` into the same `--out-dir` removes the previous run's package-owned
+graph and registry files before writing the new package, so a later provenance receipt
+hashes only the latest package.
 
 ### RDF vocabulary
 
@@ -204,8 +208,9 @@ Library use:
 from daf_okn import GraphDocument, NodeRecord, EdgeRecord
 from daf_okn.core.rdf import graph_to_rdf
 
-doc = GraphDocument("demo", [NodeRecord("a", "A"), NodeRecord("b", "B")],
-                    [EdgeRecord("a", "b", "implements")])
+doc = GraphDocument(
+    "demo", [NodeRecord("a", "A"), NodeRecord("b", "B")], [EdgeRecord("a", "b", "implements")]
+)
 graph_to_rdf(doc, "demo.ttl", fmt="ttl")
 ```
 

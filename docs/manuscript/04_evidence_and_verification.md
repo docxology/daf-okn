@@ -15,10 +15,10 @@ The analysis report for the exported cognitive knowledge graph is the sole sourc
 | Mean degree | {{MEAN_DEGREE}} | `metrics.mean_degree` |
 | Triangles (undirected projection) | {{TRIANGLE_COUNT}} | `metrics.triangles` |
 | Most central node | `{{TOP_NODE_LABEL}}` | `metrics.top_central_nodes[0][0]` |
-| Its betweenness centrality | {{TOP_NODE_CENTRALITY}} | `metrics.top_central_nodes[0][1]` |
+| Its centrality score (betweenness by default; degree with `--no-centrality`) | {{TOP_NODE_CENTRALITY}} | `metrics.top_central_nodes[0][1]` |
 : Structural quantities reported for the analyzed graph, the token that carries each, and the report field it is read from. {#tbl:graph_metrics}
 
-Three readings follow from the definitions rather than from the values. The node and edge counts are *projected* counts under [@def:projection]; the record and statement counts in the same report are larger when parallel predicates or duplicate records exist, and the gap is exact under [@eq:record_partition]. The weak and strong component counts describe connectivity of the same projection used for density, not of the underlying vault or RDF dataset. The top central node is the maximum of the betweenness ranking under the deterministic order of [@prop:deterministic_ranking]; a different centrality choice can select a different node, which is why the report stores both centrality mappings and the ranking.
+Three readings follow from the definitions rather than from the values. The node and edge counts are *projected* counts under [@def:projection]; the record and statement counts in the same report are larger when parallel predicates or duplicate records exist, and the gap is exact under [@eq:record_partition]. The weak and strong component counts describe connectivity of the same projection used for density, not of the underlying vault or RDF dataset. The top central node is the maximum of the betweenness ranking by default (or the degree ranking when `--no-centrality` is used) under the deterministic order of [@prop:deterministic_ranking]; a different centrality choice can select a different node, which is why the default report stores both centrality mappings and the ranking.
 
 The report also carries a `problems` list. A run whose list is non-empty has measurements but no validity claim: the counts describe an invalid document, and the `analyze` command exits nonzero.
 
