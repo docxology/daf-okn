@@ -27,9 +27,20 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install locked dependencies
         run: uv sync --locked --extra dev
-      - name: Run the package gate
+      - name: Run lint and type checks
         env:
           MPLBACKEND: Agg
           UV_NO_SYNC: "1"
           UV_OFFLINE: "1"
-        run: bash scripts/gate.sh
+        run: |
+          unset PYTEST_ADDOPTS
+          uv run --locked --extra dev ruff check .
+          uv run --locked --extra dev mypy -p daf_okn
+      - name: Run tests
+        env:
+          MPLBACKEND: Agg
+          UV_NO_SYNC: "1"
+          UV_OFFLINE: "1"
+        run: |
+          unset PYTEST_ADDOPTS
+          uv run --locked --extra dev python -m pytest tests/ --cov=src --cov-branch --cov-fail-under=90
