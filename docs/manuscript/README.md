@@ -40,7 +40,7 @@ rule.
 ## Canonical fallback
 
 A uniform `pandoc … [0-9][0-9]_*.md` fallback is not available for this
-manuscript. The numbered chapters carry 29 `{{…}}` variables that
+manuscript. The numbered chapters carry `{{…}}` variables that
 `scripts/z_generate_manuscript_variables.py` resolves from `config.yaml` and
 `output/data/graph_report.json` into `output/manuscript/`; running Pandoc on the
 raw chapters leaves those variables literal. `filters/mermaid.lua` and
@@ -75,7 +75,7 @@ uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/da
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/daf-okn
 ```
 
-The Stage 03 passes read the resolved chapters under `output/manuscript/`; the
+The render passes read the resolved chapters under `output/manuscript/`; the
 registry step between them records the rendered Mermaid PNGs.
 
 ## Template build pin
@@ -88,10 +88,10 @@ template root.
 
 ## Reproducible render notes
 
-- `docs/manuscript/scripts/build_figure_registry.py` derives the Stage 04
+- `docs/manuscript/scripts/build_figure_registry.py` derives the validation
   figure registry from the labeled figure blocks and rendered PNGs. It is
-  run between the two Stage 03 passes.
+  run between the two render passes.
 - `docs/manuscript/preamble.md` pins 0.5in page margins so the template
   keeps the compact layout instead of injecting its 0.75in default.
-- Mermaid rendering needs Node 24 first on `PATH` with `NODE_OPTIONS` and
-  `NODE_PATH` cleared.
+- Mermaid rendering needs the template's supported Node runtime first on
+  `PATH` with `NODE_OPTIONS` and `NODE_PATH` cleared.

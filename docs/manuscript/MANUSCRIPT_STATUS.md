@@ -2,7 +2,7 @@
 
 Repo type: research pipeline and Python package (`daf-okn` 2026.12.12).
 
-Manuscript revision: `f2f19abcfba0fe8dd81b9a387ac08f160cd6de05`.
+Manuscript revision: `efdc36864434b17c7937b28dff7f38f94aac9f3d`.
 
 Scope: A technical report on the implemented daf-okn system — the registry
 client, the graph-document contract, measurement, custody of captured evidence,

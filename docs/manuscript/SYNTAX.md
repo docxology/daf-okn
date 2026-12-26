@@ -118,22 +118,22 @@ Values come from `src/daf_okn/core/manuscript_variables.py::generate_variables()
 
 | Token | Source | Used in |
 |---|---|---|
-| `{{CONFIG_TITLE}}` | `paper.title` | 04 |
+| `{{CONFIG_TITLE}}` | `paper.title` | evidence |
 | `{{CONFIG_SUBTITLE}}` | `paper.subtitle` | — |
-| `{{CONFIG_VERSION}}` | `paper.version` | 04 |
-| `{{CONFIG_FIRST_AUTHOR}}` | `authors[0].name` | 04 |
-| `{{CONFIG_KEYWORDS}}` | comma-joined `keywords` | 00 |
-| `{{GRAPH_NAME}}` | `graph_report.graph_name` | 04 |
-| `{{NODE_COUNT}}` / `{{EDGE_COUNT}}` | `metrics.node_count` / `metrics.edge_count` | 00, 04 |
-| `{{DENSITY_PCT}}` | `metrics.density × 100` | 00, 04 |
-| `{{WEAKLY_CONNECTED_COMPONENTS}}` / `{{STRONGLY_CONNECTED_COMPONENTS}}` | `metrics.*_components` | 00, 04 |
-| `{{MEAN_DEGREE}}` | `metrics.mean_degree` | 00, 04 |
-| `{{TRIANGLE_COUNT}}` | `metrics.triangles` | 00, 04 |
-| `{{TOP_NODE_LABEL}}` / `{{TOP_NODE_CENTRALITY}}` | `metrics.top_central_nodes[0]` | 00, 04 |
-| `{{CONFIG_HASH}}` | SHA-256 of `config.yaml` (truncated) | 04 |
-| `{{GENERATION_TIMESTAMP}}` | generation time / `SOURCE_DATE_EPOCH` | 04 |
-| `{{PYTHON_VERSION}}` / `{{PLATFORM}}` | runtime | 04 |
-| `{{NETWORKX_VERSION}}` / `{{MATPLOTLIB_VERSION}}` | runtime | 04 |
+| `{{CONFIG_VERSION}}` | `paper.version` | evidence |
+| `{{CONFIG_FIRST_AUTHOR}}` | `authors[0].name` | evidence |
+| `{{CONFIG_KEYWORDS}}` | comma-joined `keywords` | abstract |
+| `{{GRAPH_NAME}}` | `graph_report.graph_name` | evidence |
+| `{{NODE_COUNT}}` / `{{EDGE_COUNT}}` | `metrics.node_count` / `metrics.edge_count` | abstract, evidence |
+| `{{DENSITY_PCT}}` | `metrics.density × 100` | abstract, evidence |
+| `{{WEAKLY_CONNECTED_COMPONENTS}}` / `{{STRONGLY_CONNECTED_COMPONENTS}}` | `metrics.*_components` | abstract, evidence |
+| `{{MEAN_DEGREE}}` | `metrics.mean_degree` | abstract, evidence |
+| `{{TRIANGLE_COUNT}}` | `metrics.triangles` | abstract, evidence |
+| `{{TOP_NODE_LABEL}}` / `{{TOP_NODE_CENTRALITY}}` | `metrics.top_central_nodes[0]` | abstract, evidence |
+| `{{CONFIG_HASH}}` | SHA-256 of `config.yaml` (truncated) | evidence |
+| `{{GENERATION_TIMESTAMP}}` | generation time / `SOURCE_DATE_EPOCH` | evidence |
+| `{{PYTHON_VERSION}}` / `{{PLATFORM}}` | runtime | evidence |
+| `{{NETWORKX_VERSION}}` / `{{MATPLOTLIB_VERSION}}` | runtime | evidence |
 
 Draft mode (`--allow-draft`) emits `N/A` sentinels. Never hardcode a number the pipeline computes.
 

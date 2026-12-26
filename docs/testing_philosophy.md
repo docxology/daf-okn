@@ -6,7 +6,7 @@ The daf-okn project strictly forbids mocking in validation of graph parsing, met
 
 The core insight is architectural: if a function requires a mock to be tested, it is doing I/O, calling external systems, or producing side-effects — which means it belongs in `scripts/` (as a thin orchestrator) or behind an injected boundary, not in pure `src/` logic. The purity of `src/daf_okn/core/graph.py`, `core/invariants.py`, and `core/cognitive_adapter.py` is what makes zero-mock testing achievable: every function is deterministic and side-effect-free, so tests simply call functions with real graph fixtures and verify real structural outputs.
 
-Where I/O is unavoidable, the boundary is injected and hand-stubbed — `OKNRegistry` takes a `requests.Session`, and `tests/core/test_registry.py` supplies a minimal `StubSession` that records calls and returns canned responses. The real client code runs end to end; no network, no mock library.
+Where I/O is unavoidable, the boundary is injected and hand-stubbed — `OKNRegistry` takes a `requests.Session`, and `tests/core/test_registry.py` supplies a minimal `StubSession` that records calls and returns canned responses. The real client code runs end to end; no network and no mock library. "No mocks" in this repository means no mock library, not no stubs: HTTP responses are canned through the injected session.
 
 If you ever feel the urge to mock something in a test for `src/`, treat it as a signal: move that code to `scripts/` and test the `src/` boundary directly.
 

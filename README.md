@@ -16,10 +16,13 @@ Its flagship use is exporting the Active Inference Institute's
 [`cognitive`](https://github.com/ActiveInferenceInstitute/cognitive) knowledge base.
 
 **Status:** version 2026.12.12. The offline parts (export, analyze,
-visualize, package) are covered by tests; the registry client is tested against stubbed HTTP
-sessions. `package` writes files and the contribution checklist. The separate
-`lakefs-cognitive` command verifies or stages the canonical RDF for the accepted
-`cognitive-kb` registry entry. See [the landing-zone workflow](docs/okn/cross-graph.md#stage-the-okn-object).
+visualize, package) are covered by tests; the registry client is tested against hand-stubbed
+HTTP sessions (no mock library). `package` writes files and the contribution
+checklist. The separate `lakefs-cognitive` command checks or stages the
+canonical RDF for the prepared `cognitive-kb` registry submission. The
+repository records the entry as submitted in `frink-okn/okn-registry` PR 535;
+registry acceptance and lakeFS access are not recorded and remain pending. See
+[the landing-zone workflow](docs/okn/cross-graph.md#stage-the-okn-object).
 
 ![daf-okn Architecture Overview](docs/assets/architecture-overview.svg)
 
@@ -228,7 +231,8 @@ uv sync --locked --extra dev
 bash scripts/gate.sh
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Tests use real data and no live network requests.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Tests use real fixtures and
+hand-stubbed HTTP sessions (no mock library), with no live network requests.
 Security issues: see [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Cite

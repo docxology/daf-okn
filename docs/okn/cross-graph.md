@@ -131,8 +131,9 @@ require `validate_export(directory, root)` or a fresh `bundle-rdf --root` run.
 
 ## Stage the OKN object
 
-The [accepted registry entry](https://github.com/frink-okn/okn-registry/pull/535)
-identifies the `cognitive-kb` LakeFS repository. Only the canonical
+The [submitted registry entry](https://github.com/frink-okn/okn-registry/pull/535)
+identifies the `cognitive-kb` LakeFS repository; registry acceptance is not
+recorded in this repository and is still pending. Only the canonical
 `cognitive-kb.nq` file goes into the landing zone. Keep the bundle and
 its review evidence in local storage.
 
@@ -155,9 +156,10 @@ If the server outcome is uncertain, inspect the named branch and re-run the
 read-only check before attempting another stage.
 
 After staging, follow the [OKN update workflow](https://registry.okn.us/help/update/)
-for review, merge, processing and deployment. The accepted registry copy and
-older mapping/federation examples describe the prior RDF model. Coordinate the
-registry text and query updates using the current bundle before release.
+for review, merge, processing and deployment. The upstream registry copy and
+older mapping/federation examples describe the prior RDF model; acceptance of
+the `cognitive-kb` entry remains external. Coordinate the registry text and
+query updates using the current bundle before release.
 
 Implementation: `src/daf_okn/analysis/cross_graph.py`,
 `src/daf_okn/core/rdf_submission.py`, `src/daf_okn/core/lakefs_cognitive.py`,

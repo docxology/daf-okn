@@ -1,166 +1,85 @@
 {
   "claims": [
     {
-      "claim_id": "number-1",
+      "claim_id": "registry-graph-count",
+      "kind": "number",
+      "value": 45,
+      "source": "docs/okn/okn-overview.md: 45 graphs registered in kgs.yaml (parsed 2026-09-25)",
+      "source_tier": "artifact",
+      "freshness": "active",
+      "artifact_path": "docs/okn/okn-overview.md"
+    },
+    {
+      "claim_id": "http-error-threshold",
+      "kind": "number",
+      "value": 400,
+      "source": "src/daf_okn/core/registry.py RegistryError on HTTP >= 400",
+      "source_tier": "method",
+      "freshness": "active",
+      "artifact_path": "src/daf_okn/core/registry.py"
+    },
+    {
+      "claim_id": "sparql-version",
       "kind": "number",
       "value": 1.1,
-      "source": "manuscript claim in 02_architecture_and_contract.md",
-      "source_tier": "manuscript_claim",
+      "source": "src/daf_okn/core/registry.py standard SPARQL 1.1 JSON results",
+      "source_tier": "method",
       "freshness": "active",
-      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
+      "artifact_path": "src/daf_okn/core/registry.py"
     },
     {
-      "claim_id": "number-2",
+      "claim_id": "config-hash-prefix-length",
       "kind": "number",
-      "value": 400,
-      "source": "manuscript claim in 02_architecture_and_contract.md",
-      "source_tier": "manuscript_claim",
+      "value": 16,
+      "source": "src/daf_okn/core/manuscript_variables.py hexdigest()[:16]",
+      "source_tier": "method",
       "freshness": "active",
-      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
+      "artifact_path": "src/daf_okn/core/manuscript_variables.py"
     },
     {
-      "claim_id": "number-3",
+      "claim_id": "explanation-max-rows",
       "kind": "number",
       "value": 10000,
-      "source": "manuscript claim in 03_operations_and_failure_modes.md",
-      "source_tier": "manuscript_claim",
+      "source": "src/daf_okn/core/join_evidence.py maximum 10000 rows",
+      "source_tier": "method",
       "freshness": "active",
-      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+      "artifact_path": "src/daf_okn/core/join_evidence.py"
     },
     {
-      "claim_id": "number-4",
-      "kind": "number",
-      "value": 32,
-      "source": "manuscript claim in 03_operations_and_failure_modes.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
-    },
-    {
-      "claim_id": "number-5",
-      "kind": "number",
-      "value": 400,
-      "source": "manuscript claim in 03_operations_and_failure_modes.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
-    },
-    {
-      "claim_id": "number-6",
+      "claim_id": "explanation-max-occurrences",
       "kind": "number",
       "value": 50000,
-      "source": "manuscript claim in 03_operations_and_failure_modes.md",
-      "source_tier": "manuscript_claim",
+      "source": "src/daf_okn/core/join_evidence.py maximum 50000 raw occurrences",
+      "source_tier": "method",
       "freshness": "active",
-      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
+      "artifact_path": "src/daf_okn/core/join_evidence.py"
     },
     {
-      "claim_id": "number-7",
+      "claim_id": "support-payload-mib",
+      "kind": "number",
+      "value": 32,
+      "source": "src/daf_okn/core/join_evidence.py MAX_PAYLOAD = 32 MiB",
+      "source_tier": "method",
+      "freshness": "active",
+      "artifact_path": "src/daf_okn/core/join_evidence.py"
+    },
+    {
+      "claim_id": "manifest-mib",
+      "kind": "number",
+      "value": 8,
+      "source": "src/daf_okn/core/rdf_submission.py MAX_MANIFEST_BYTES = 8 MiB",
+      "source_tier": "method",
+      "freshness": "active",
+      "artifact_path": "src/daf_okn/core/rdf_submission.py"
+    },
+    {
+      "claim_id": "sha256-hex-length",
       "kind": "number",
       "value": 64,
-      "source": "manuscript claim in 03_operations_and_failure_modes.md",
-      "source_tier": "manuscript_claim",
+      "source": "src/daf_okn/core/rdf_submission.py SHA256 regex requires 64 hex characters",
+      "source_tier": "method",
       "freshness": "active",
-      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
-    },
-    {
-      "claim_id": "citation-1",
-      "kind": "citation",
-      "value": "def:statement",
-      "source": "manuscript claim in 01_scope_and_definitions.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/01_scope_and_definitions.md"
-    },
-    {
-      "claim_id": "citation-2",
-      "kind": "citation",
-      "value": "def:structural_problem",
-      "source": "manuscript claim in 01_scope_and_definitions.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/01_scope_and_definitions.md"
-    },
-    {
-      "claim_id": "citation-3",
-      "kind": "citation",
-      "value": "prop:record_partition",
-      "source": "manuscript claim in 01_scope_and_definitions.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/01_scope_and_definitions.md"
-    },
-    {
-      "claim_id": "citation-4",
-      "kind": "citation",
-      "value": "def:graph_document",
-      "source": "manuscript claim in 02_architecture_and_contract.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
-    },
-    {
-      "claim_id": "citation-5",
-      "kind": "citation",
-      "value": "prop:deterministic_ranking",
-      "source": "manuscript claim in 02_architecture_and_contract.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/02_architecture_and_contract.md"
-    },
-    {
-      "claim_id": "citation-6",
-      "kind": "citation",
-      "value": "def:admissible_package",
-      "source": "manuscript claim in 03_operations_and_failure_modes.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
-    },
-    {
-      "claim_id": "citation-7",
-      "kind": "citation",
-      "value": "def:structural_problem",
-      "source": "manuscript claim in 03_operations_and_failure_modes.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/03_operations_and_failure_modes.md"
-    },
-    {
-      "claim_id": "citation-8",
-      "kind": "citation",
-      "value": "def:projection",
-      "source": "manuscript claim in 04_evidence_and_verification.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/04_evidence_and_verification.md"
-    },
-    {
-      "claim_id": "citation-9",
-      "kind": "citation",
-      "value": "prop:deterministic_ranking",
-      "source": "manuscript claim in 04_evidence_and_verification.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/04_evidence_and_verification.md"
-    },
-    {
-      "claim_id": "citation-10",
-      "kind": "citation",
-      "value": "def:capture",
-      "source": "manuscript claim in 06_glossary.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/06_glossary.md"
-    },
-    {
-      "claim_id": "citation-11",
-      "kind": "citation",
-      "value": "def:structural_problem",
-      "source": "manuscript claim in 06_glossary.md",
-      "source_tier": "manuscript_claim",
-      "freshness": "active",
-      "artifact_path": "docs/manuscript/06_glossary.md"
+      "artifact_path": "src/daf_okn/core/rdf_submission.py"
     }
   ]
 }

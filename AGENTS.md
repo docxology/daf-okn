@@ -60,7 +60,7 @@ subcommands: `pull` (`list`, `snapshot` (also accepted as `save-snapshot`), `que
 | --- | --- |
 | `src/daf_okn/` | All logic: `core/` (graph model, registry client, invariants, adapters, RDF packaging), `analysis/`, `figures/`, `dashboard/` |
 | `scripts/` | Thin command-line wrappers over `src/`; no logic lives only here |
-| `tests/` | Direct tests of importable behavior; real data, no mocks |
+| `tests/` | Direct tests of importable behavior; real fixtures with injected HTTP stubs (no mock library) |
 | Live counts | Do not hardcode measured test totals or coverage % in docs; report live values |
 
 ## Installation/Setup
@@ -165,7 +165,7 @@ flowchart TB
 
 - **90%+ coverage**: the coverage gate on `src/` is enforced via
   `pyproject.toml` (`fail_under = 90`, branch coverage)
-- **Real data only**: All tests use computations, no mocks
+- **No mock library**: Tests use real fixtures and computations; HTTP boundaries use the injected `StubSession` pattern (canned responses, real client code)
 - **Full integration**: Tests cover module behavior end to end
 - **Deterministic results**: Tests use fixed inputs; any use of random draws
   should be justified or seeded (see `docs/agent_instructions.md`)
