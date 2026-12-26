@@ -276,3 +276,5 @@ threshold. It accepts no test-selection overrides.
 `daf-okn stack-health --roster ROSTER --checkout .` re-reads the stack roster entry for
 this checkout offline and lists each declared requirement; it does not run the
 gate it declares. See [`docs/stack-integration.md`](docs/stack-integration.md).
+
+Docs index: [docs/README.md](docs/README.md).
