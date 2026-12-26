@@ -1,33 +1,29 @@
-# daf-okn Configuration (example)
-# Copy this file to config.yaml and edit the values. Keys read by the code:
-#   paper.title, paper.subtitle, paper.version -> CONFIG_TITLE, CONFIG_SUBTITLE, CONFIG_VERSION
-#   authors[0].name                           -> CONFIG_FIRST_AUTHOR
-#   keywords                                  -> CONFIG_KEYWORDS and scripts/08_connector_search.py queries
-# (src/daf_okn/core/manuscript_variables.py, run via
-# scripts/z_generate_manuscript_variables.py). All other keys are descriptive.
+# daf-okn Configuration
+# Pull, analyze, visualize, and contribute to the Open Knowledge Network (okn.us).
+# Read by src/daf_okn/core/manuscript_variables.py (via
+# scripts/z_generate_manuscript_variables.py) for the CONFIG_* tokens and the
+# config hash, and by scripts/08_connector_search.py for default search keywords.
 
 paper:
-  title: "Your Title"
-  subtitle: "Optional Subtitle"
-  version: "1.0"
-  date: ""
+  title: "DAF-OKN: Open Knowledge Network Pull, Analyze, Visualize, Contribute"
+  subtitle: "Registry pull, graph analysis, visualization, and contribution workflows for okn.us"
+  version: "2026.12.12"
+  date: "2026-12-12"
 
 authors:
-  - name: "Your Name"
-    orcid: "0000-0000-0000-0000"  # https://orcid.org/
-    email: "your.email@university.edu"
-    affiliation: "Your Institution"
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+    email: "daniel@activeinference.institute"
+    affiliation: "Active Inference Institute"
     corresponding: true
-  # Additional authors:
-  # - name: "Co-Author Name"
-  #   orcid: "0000-0000-0000-0000"
-  #   email: "coauthor@university.edu"
-  #   affiliation: "Co-Author Institution"
-  #   corresponding: false
 
 keywords:
   - "open knowledge network"
   - "knowledge graphs"
+  - "active inference"
+  - "cognitive science"
+  - "registry publishing"
+  - "reproducible research"
 
 metadata:
   license: "MIT"
@@ -80,3 +76,15 @@ variables:
   PLATFORM: "runtime (provenance)"
   NETWORKX_VERSION: "runtime (provenance)"
   MATPLOTLIB_VERSION: "runtime (provenance)"
+
+publication:
+  repository_url: "https://github.com/docxology/daf-okn"
+  release_status: "published"
+
+files:
+  - standard_compliance_summary.md
+  - 02_architecture_and_contract.md
+  - 03_operations_and_failure_modes.md
+  - 05_limitations_and_discussion.md
+  - 06_glossary.md
+  - 99_references.md

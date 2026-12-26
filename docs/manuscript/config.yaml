@@ -76,3 +76,15 @@ variables:
   PLATFORM: "runtime (provenance)"
   NETWORKX_VERSION: "runtime (provenance)"
   MATPLOTLIB_VERSION: "runtime (provenance)"
+
+publication:
+  repository_url: "https://github.com/docxology/daf-okn"
+  release_status: "published"
+
+files:
+  - standard_compliance_summary.md
+  - 02_architecture_and_contract.md
+  - 03_operations_and_failure_modes.md
+  - 05_limitations_and_discussion.md
+  - 06_glossary.md
+  - 99_references.md
