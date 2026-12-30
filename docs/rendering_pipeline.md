@@ -88,14 +88,23 @@ Use CPython 3.14.10 for the pinned Template environment. Install Pandoc 3.14,
 `pandoc-crossref` 0.3.26 built for Pandoc 3.14, XeLaTeX, BibTeX, and Poppler.
 The PDF uses Linux Libertine and Linux Biolinum. Install the TeX packages in
 the [preamble](manuscript/preamble.md) and `soul` for the shared renderer.
-Register the checkout as a project leaf from the Template checkout.
+Use Node 24 and the npm version pinned in Template’s `package.json`. Make a
+Chrome executable available to Puppeteer. Register the checkout as a project
+leaf from the Template checkout.
+
+For development, use the Template revision below. The archival revision
+`8b2af45ba858e8419e1d9452610c261344ee8e6c` preserves the older PDF workflow,
+but its HTML shows Mermaid source blocks. The development revision renders
+the diagrams as images in both editions.
 
 ```bash
 git clone https://github.com/docxology/template.git
 cd template
-git checkout --detach 8b2af45ba858e8419e1d9452610c261344ee8e6c
+git checkout --detach 5b3b6a1a2776081ba4a51c85a334b9bd4b985b96
 export UV_PYTHON=3.14.10
 uv sync --locked --no-dev
+unset NODE_OPTIONS NODE_PATH
+npm ci
 mkdir -p projects/working
 ln -s "$daf_okn_root" projects/working/daf-okn
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/daf-okn --skip-manuscript-hydration
@@ -119,7 +128,9 @@ source to validate the render and write provenance.
 
 Open `output/pdf/daf-okn_combined.pdf` and `output/web/index.html` inside the
 DAF-OKN checkout. Verify the ordered sections, bibliography, every authored
-figure, and links to the graph metrics table. Check for unresolved result tokens.
+figure, and links to the graph metrics table. Follow the diagram links and
+check that the diagrams appear as images in both the combined HTML and the
+chapter pages. Check for unresolved result tokens and `¿fig:…?` markers.
 Keep `output/reports/manuscript_composition.json`, `validation_report.json`,
 and `rendered_provenance.json` with the readers so the input order, checks,
 and render fingerprints are available for review.

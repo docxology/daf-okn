@@ -6,6 +6,9 @@ invocations target this project's own entrypoints. Keep test files
 co-located with their subject module's subpackage; move a test only when
 its subject module moves, via `git mv`.
 
+For hydration regressions, build real Markdown files under `tmp_path`. Check
+the resolved chapter, excluded guide files and unchanged source text.
+
 ## Files
 
 - `README.md` — scope of this cluster.

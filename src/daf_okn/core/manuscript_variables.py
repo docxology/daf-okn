@@ -252,10 +252,34 @@ _CHAPTER = re.compile(r"\d{2}_.*\.md")
 _SYNTAX_EXAMPLES = frozenset({"TOKEN", "MY_TOKEN"})
 
 
+_MERMAID_LABEL = re.compile(r"^:::\s+\{#(fig:[a-z0-9_-]+)\}\s+```mermaid[ \t]*$", re.M)
+_REFERENCE_OR_CODE = re.compile(
+    r"(?P<ticks>`+|~{3,}).*?(?P=ticks)|(?<!\\)\[@(?P<label>fig:[a-z0-9_-]+)\]", re.S
+)
+
+
+def _link_mermaid_references(text: str) -> str:
+    """Link authored Mermaid citations to the enclosing Div in the same chapter."""
+    # WHY: Template rasterizes the diagram inside the Div. Crossref cannot
+    # number the Div in HTML and its PDF label inherits the subsection number.
+    labels = set(_MERMAID_LABEL.findall(text))
+    if not labels:
+        return text
+
+    def link(match: re.Match[str]) -> str:
+        label = match["label"]
+        if not label or label not in labels:
+            return match[0]
+        title = label.removeprefix("fig:").replace("_", " ").replace("-", " ")
+        return f"[The {title} diagram](#{label})"
+
+    return _REFERENCE_OR_CODE.sub(link, text)
+
+
 def write_resolved_manuscript(
     manuscript_dir: Path, output_dir: Path, variables: dict[str, str]
 ) -> dict[str, list[str]]:
-    """Copy the chapters (``NN_*.md``) into ``output_dir`` with ``{{TOKEN}}`` markers substituted.
+    """Resolve tokens in the numbered chapters and the repository compliance summary.
 
     Tokens missing from ``variables`` are left in place so they stay visible. The generic
     names ``TOKEN`` and ``MY_TOKEN``, which chapters quote to explain the syntax, are left
@@ -270,7 +294,8 @@ def write_resolved_manuscript(
     output_dir.mkdir(parents=True, exist_ok=True)
     unresolved: dict[str, list[str]] = {}
     for source in sorted(manuscript_dir.glob("*.md")):
-        if not _CHAPTER.fullmatch(source.name):
+        # Template checks that every canonical section reaches the hydrated tree.
+        if not _CHAPTER.fullmatch(source.name) and source.name != "standard_compliance_summary.md":
             continue
         text = source.read_text(encoding="utf-8")
         missing: list[str] = []
@@ -283,7 +308,7 @@ def write_resolved_manuscript(
                 missing.append(name)
             return match.group(0)
 
-        resolved = _TOKEN.sub(replace, text)
+        resolved = _link_mermaid_references(_TOKEN.sub(replace, text))
         if manuscript_dir.parent.name == "docs":
             # Generated chapters sit beside output/figures at the same depth as the source.
             resolved = resolved.replace("](../../output/figures/", "](../figures/")

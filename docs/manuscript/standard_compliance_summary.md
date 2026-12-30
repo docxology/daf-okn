@@ -1,6 +1,6 @@
-# Repository standard compliance summary
+# Repository standard compliance summary {#sec:compliance}
 
-This manuscript section records the docxology public-repository standard compliance of **daf-okn**. The repository keeps its existing token-driven manuscript sources and hydration workflow; this non-token summary is listed in `docs/manuscript/config.yaml` so the standard compliance gate can validate the manuscript layout without altering the hydrated manuscript pipeline.
+The following files document the public repository standard for **daf-okn**. The manuscript configuration lists this summary alongside the research sections. `write_resolved_manuscript` in `src/daf_okn/core/manuscript_variables.py` includes it when preparing the PDF and HTML inputs.
 
 - Repository: `daf-okn`
 - Repository package version: `2026.12.12`
