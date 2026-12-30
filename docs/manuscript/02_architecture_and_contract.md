@@ -35,15 +35,15 @@ flowchart LR
 
 `OKNRegistry` (`src/daf_okn/core/registry.py`) is a dataclass with an optional injected session and a per-request timeout, `DEFAULT_TIMEOUT = 30.0` seconds. A default session is created lazily on first use. Every request routes through `_get` or `_post`, which raise `RegistryError(message, status=...)` on HTTP status 400 or above; payload parsing raises the same error with `status=None` when a body is not a JSON object or a SPARQL result envelope. `parse_kgs_yaml` validates the catalog envelope — a mapping with a `kgs` list whose entries are mappings — before any entry is used. `list_graphs(kgs_path=...)` reads a local copy for offline use, which is how the snapshot stage is replayed without network access.
 
-[@tbl:client_surfaces] lists the documented surfaces and the client method for each. The table is the contract; the endpoint strings are module constants so a documented change is a one-line edit.
+[@tbl:client_surfaces] lists the documented surfaces and the client method for each. The SPARQL and TPF paths in the table share the base URL `https://apps.okn.us`. The client defines its endpoints as module constants in `src/daf_okn/core/registry.py`.
 
 | Surface | Method | Documented fact encoded | Failure contract |
-|---|---|---|---|
+|------------------|----------------------------|------------------------------|------------------------|
 | Registry metadata | `list_graphs`, `get_graph` | `kgs.yaml`, top-level `kgs` list | `RegistryError` on unparseable or wrongly shaped YAML |
-| Per-graph SPARQL | `sparql(shortname=…)` | `https://apps.okn.us/{shortname}/sparql`, JSON results | `RegistryError` on HTTP ≥ 400 or non-object JSON |
+| Per-graph SPARQL | `sparql(shortname=…)` | `/{shortname}/sparql`, JSON results | `RegistryError` on HTTP ≥ 400 or non-object JSON |
 | Federation SPARQL | `sparql(federation=True)` | One triplestore, named graph per graph | Same; `ValueError` when `federation` and `void` are both set |
-| VoID statistics | `sparql(void=True)` | `https://apps.okn.us/okn-void/sparql` | Same |
-| TPF fragments | `tpf(shortname, …)` | `https://apps.okn.us/ldf/{shortname}`, Trig by default | `RegistryError` on HTTP ≥ 400 |
+| VoID statistics | `sparql(void=True)` | `/okn-void/sparql` | Same |
+| TPF fragments | `tpf(shortname, …)` | `/ldf/{shortname}`, Trig by default | `RegistryError` on HTTP ≥ 400 |
 | Embeddings | `embedding_search(…)` | `POST /embeddings/query`, `text` or `node` feature | `ValueError` on an unknown feature type or both graph filters |
 : Client surfaces, the method that consumes each, and the refusal each enforces. {#tbl:client_surfaces}
 
@@ -79,7 +79,7 @@ flowchart TD
 
 ## Measurement and report contract
 
-`run_analysis(graph, out_dir)` (`src/daf_okn/analysis/pipeline.py`) computes `graph_stats` and `validate_graph` from `core/invariants.py`, then `compute_metrics` from `analysis/graph_metrics.py`, and writes one JSON object with sorted keys: `graph_name`, `stats`, `problems`, `metrics`, and `report_path`. The report is self-contained; a consumer needs no access to the graph to read a count.
+In `src/daf_okn/analysis/pipeline.py`, the function `run_analysis(graph, out_dir)` computes `graph_stats` and `validate_graph` from `core/invariants.py`, then `compute_metrics` from `analysis/graph_metrics.py`, and writes one JSON object with sorted keys: `graph_name`, `stats`, `problems`, `metrics`, and `report_path`. The report is self-contained; a consumer needs no access to the graph to read a count.
 
 Density of the simple directed projection is [@eq:density]:
 

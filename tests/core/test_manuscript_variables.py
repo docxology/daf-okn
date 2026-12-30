@@ -307,3 +307,41 @@ def test_write_resolved_manuscript_substitutes_known_tokens(tmp_path: Path) -> N
     )
     assert sorted(p.name for p in out.iterdir()) == ["01_a.md", "02_b.md"]  # chapters only
     assert (source / "01_a.md").read_text(encoding="utf-8").startswith("Nodes: {{")  # untouched
+
+
+def test_write_resolved_manuscript_includes_only_the_canonical_supplement(tmp_path: Path) -> None:
+    from daf_okn.core.manuscript_variables import write_resolved_manuscript
+
+    source = tmp_path / "docs" / "manuscript"
+    source.mkdir(parents=True)
+    output = tmp_path / "output" / "manuscript"
+    summary = "standard_compliance_summary.md"
+    (source / summary).write_text("# Compliance\n", encoding="utf-8")
+    (source / "notes.md").write_text("Personal notes", encoding="utf-8")
+    (source / "README.md").write_text("Rendering guide", encoding="utf-8")
+
+    assert write_resolved_manuscript(source, output, {}) == {summary: []}
+    assert list(output.iterdir()) == [output / summary]
+    assert (output / summary).read_bytes() == (source / summary).read_bytes()
+
+
+def test_write_resolved_manuscript_links_mermaid_but_keeps_examples(tmp_path: Path) -> None:
+    from daf_okn.core.manuscript_variables import write_resolved_manuscript
+
+    source = tmp_path / "docs" / "manuscript"
+    source.mkdir(parents=True)
+    output = tmp_path / "output" / "manuscript"
+    reference = "[@fig:flow_stage]"
+    example = (
+        f"See `{reference}` and [@fig:ordinary].\n\n"
+        f"```markdown\n{reference}\n```\n\n"
+        "::: {#fig:flow_stage}\n\n```mermaid\nflowchart LR\n  A --> B\n```\n\n*Stage.*\n\n:::\n"
+    )
+    chapter = source / "01_map.md"
+    chapter.write_text(f"{reference} shows the flow.\n\n{example}", encoding="utf-8")
+
+    assert write_resolved_manuscript(source, output, {}) == {chapter.name: []}
+    assert (output / chapter.name).read_text(encoding="utf-8") == (
+        f"[The flow stage diagram](#fig:flow_stage) shows the flow.\n\n{example}"
+    )
+    assert chapter.read_text(encoding="utf-8").startswith(reference)

@@ -19,6 +19,7 @@ Repository-wide agent rules live in [`../agent_instructions.md`](../agent_instru
 | `04_evidence_and_verification.md` | Measured quantities, environment, artifact chain, verification and its limits | all result tokens, `CONFIG_TITLE`, `CONFIG_VERSION`, `CONFIG_FIRST_AUTHOR`, `CONFIG_HASH`, `GENERATION_TIMESTAMP`, runtime tokens | `sec:evidence`, `tbl:graph_metrics`, `tbl:environment`, `fig:artifact_chain` |
 | `05_limitations_and_discussion.md` | Explicit limits and what the pattern does and does not transfer | none | `sec:limitations` |
 | `06_glossary.md` | Fixed terminology | none | `sec:glossary` |
+| `standard_compliance_summary.md` | Public repository standard and verification files | none | `sec:compliance` |
 | `99_references.md` | Bibliography anchor for the pinned renderer | none | `sec:references` |
 | `config.yaml` | Paper metadata + the `variables:` reference map | — | — |
 | `config.yaml.example` | Copyable example configuration | — | — |
@@ -38,7 +39,7 @@ The pipeline:
 1. `scripts/10_research_workflow.py` runs pull → export → analyze → visualize and writes `output/data/graph_report.json`.
 2. `scripts/z_generate_manuscript_variables.py` calls `src/daf_okn/core/manuscript_variables.py::generate_variables()` (reads `docs/manuscript/config.yaml` + the report; strict mode requires the report, `--allow-draft` substitutes `N/A`).
 3. The script writes `output/data/manuscript_variables.json`.
-4. `write_resolved_manuscript()` writes copies of the `NN_*.md` chapters with every token substituted to `output/manuscript/` (a token missing from the map stays visible and is reported; documentation files are not copied). Render those copies per [`../rendering_pipeline.md`](../rendering_pipeline.md).
+4. `write_resolved_manuscript()` writes the `NN_*.md` chapters and `standard_compliance_summary.md` with tokens resolved to `output/manuscript/` (a token missing from the map stays visible and is reported; documentation files are not copied). Render those copies per [`../rendering_pipeline.md`](../rendering_pipeline.md).
 
 Adding a token: emit it from `generate_variables()`, add it to the `variables:` map in `config.yaml` and to `SYNTAX.md`, then use it. `tests/core/test_manuscript_variables.py::test_all_manuscript_tokens_are_generated` fails CI on a token the generator does not produce.
 

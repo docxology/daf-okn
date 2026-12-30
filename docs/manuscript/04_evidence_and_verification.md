@@ -5,7 +5,7 @@
 The analysis report for the exported cognitive knowledge graph is the sole source of the numbers below. [@tbl:graph_metrics] lists each quantity with the token that carries it and the report field it comes from. Every value is hydrated by `generate_variables`; none is typed into this file.
 
 | Quantity | Token | Report source |
-|---|---|---|
+|---------------------------|-----------------------------------|--------------------------------------|
 | Graph name | `{{GRAPH_NAME}}` | `graph_name` |
 | Projected nodes | {{NODE_COUNT}} | `metrics.node_count` |
 | Projected directed edges | {{EDGE_COUNT}} | `metrics.edge_count` |

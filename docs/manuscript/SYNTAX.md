@@ -53,6 +53,11 @@ Body.
 
 Every figure is an authored Mermaid diagram in a fenced Div with an `<!-- alt: ... -->` line and a one-line italic caption. No rendered image file is required.
 
+Use `[@fig:label]` in the same chapter as the diagram. During hydration,
+`write_resolved_manuscript` turns these references into descriptive links to
+the enclosing Div. Template rasterizes the diagram inside that Div, so its
+anchor is stable across PDF and HTML even when the figure counters differ.
+
 ````markdown
 ::: {#fig:label}
 
@@ -108,6 +113,7 @@ The caption line follows the table with no blank line. Reference as `[@tbl:label
 | `04_evidence_and_verification.md` | Evidence and Verification | `{#sec:evidence}` |
 | `05_limitations_and_discussion.md` | Limitations and Discussion | `{#sec:limitations}` |
 | `06_glossary.md` | Glossary | `{#sec:glossary}` |
+| `standard_compliance_summary.md` | Repository standard compliance summary | `{#sec:compliance}` |
 | `99_references.md` | References | `{#sec:references}` |
 
 Assembly is lexicographic; `00_` renders first and `99_` last. Never number headings by hand.
